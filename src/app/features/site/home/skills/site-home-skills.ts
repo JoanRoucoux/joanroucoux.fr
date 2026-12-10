@@ -1,17 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, computed } from '@angular/core';
 
-import { TranslocoPipe } from '@jsverse/transloco';
+import { JrSkillRows } from '@joanroucoux/jr-ui/skill-rows';
 
-import { SiteHomeSectionHead } from '../section-head/site-home-section-head';
-import { SiteHomeTechList } from '../tech/site-home-tech-list';
+import { injectHomeTranslate } from '../home-translate';
+import { techItems } from '../tech/tech-items';
 import { SKILL_ROWS } from './skills';
 
 @Component({
   selector: 'app-site-home-skills',
-  imports: [TranslocoPipe, SiteHomeSectionHead, SiteHomeTechList],
+  imports: [JrSkillRows],
   templateUrl: './site-home-skills.html',
   styleUrl: './site-home-skills.css',
 })
 export class SiteHomeSkills {
-  protected readonly rows = SKILL_ROWS;
+  readonly #translate = injectHomeTranslate();
+
+  protected readonly rows = computed(() =>
+    SKILL_ROWS.map((row) => ({
+      id: row.id,
+      label: this.#translate('site.home.skills.rows.' + row.id),
+      techs: techItems(row.techs, this.#translate),
+    })),
+  );
 }

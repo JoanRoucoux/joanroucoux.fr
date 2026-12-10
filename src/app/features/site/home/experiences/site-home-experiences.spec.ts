@@ -1,38 +1,26 @@
 import { provideZonelessChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
 
 import { provideTranslocoScope } from '@jsverse/transloco';
 import { render, screen, within } from '@testing-library/angular';
 
 import { getTranslocoTestingModule } from '@shared/testing/transloco-testing';
 
-import { FluidAtlas } from '../fluid/fluid-atlas';
-import { FluidLoop } from '../fluid/fluid-loop';
 import { SiteHomeExperiences } from './site-home-experiences';
 
 describe('SiteHomeExperiences', () => {
   const renderExperiences = (): Promise<unknown> =>
     render(SiteHomeExperiences, {
       imports: [getTranslocoTestingModule()],
-      providers: [
-        provideZonelessChangeDetection(),
-        provideRouter([]),
-        provideTranslocoScope('site'),
-        FluidLoop,
-        FluidAtlas,
-      ],
+      providers: [provideZonelessChangeDetection(), provideTranslocoScope('site')],
     });
 
   const entries = (): HTMLElement[] => screen.getAllByRole('article');
 
-  it('should render the section head first and the timeline right after it', async () => {
+  it('should render the timeline as an ordered list', async () => {
     await renderExperiences();
 
-    const head = screen.getByTestId('section-head');
-    expect(head).toHaveTextContent('site.home.experiences.title');
-    expect(head.parentElement?.children).toHaveLength(2);
-    expect(head.nextElementSibling).toBe(screen.getByTestId('experiences-timeline'));
-    expect(head.nextElementSibling).toHaveClass('tl');
+    expect(screen.getByTestId('experiences-timeline')).toHaveClass('jr-timeline');
+    expect(screen.getByTestId('experiences-timeline').tagName).toBe('OL');
   });
 
   it('should list five entries, with a disclosure in the first two only', async () => {
@@ -74,17 +62,17 @@ describe('SiteHomeExperiences', () => {
     const first = entries()[0]!;
     expect(first).toHaveTextContent('site.home.experiences.items.cdc.facts.1.value');
     expect(first).toHaveTextContent('site.home.experiences.items.cdc.facts.2.value');
-    expect(first).not.toHaveClass('solo');
+    expect(first.closest('li')).not.toHaveClass('jr-timeline-item--solo');
   });
 
   it('should mark entries without figures as solo and give the last one no list of points', async () => {
     await renderExperiences();
 
-    expect(entries()[3]).toHaveClass('solo');
+    expect(entries()[3]!.closest('li')).toHaveClass('jr-timeline-item--solo');
     const last = entries()[4]!;
-    expect(last).toHaveClass('solo');
+    expect(last.closest('li')).toHaveClass('jr-timeline-item--solo');
     expect(within(last).queryAllByRole('listitem')).toHaveLength(0);
-    expect(last.closest('li')?.querySelector('.logo')).toHaveAttribute('aria-hidden', 'true');
+    expect(last.closest('li')?.querySelector('.jr-logo-tile')).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('should name the logos after their organisation', async () => {

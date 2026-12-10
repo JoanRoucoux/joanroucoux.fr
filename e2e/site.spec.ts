@@ -66,7 +66,7 @@ test('draws the fluid live on the stage and in the first section title', async (
   await expect(page.locator('[data-testid="stage"] [data-fluid]').first()).toHaveAttribute('data-fluid', 'live');
   const title = page.locator('h2').first();
   await title.scrollIntoViewIfNeeded();
-  await expect(title).toHaveClass(/\bon\b/);
+  await expect(title).toHaveClass(/\bjr-fluid-text--on\b/);
 });
 
 type Counters = { __webglAsked: number; __draws: number };
@@ -91,16 +91,13 @@ test('stays flat and readable when WebGL is unavailable', async ({ page }) => {
   await page.locator('#contact').scrollIntoViewIfNeeded();
 
   await expect.poll(() => page.evaluate(() => (window as unknown as Counters).__webglAsked)).toBeGreaterThanOrEqual(3);
-  const backdrops = page.locator('app-site-home-fluid-backdrop');
+  const backdrops = page.locator('.jr-fluid-backdrop');
   await expect(backdrops).toHaveCount(2);
   for (const backdrop of await backdrops.all()) {
     await expect(backdrop).toHaveAttribute('data-fluid', 'flat');
   }
-  await expect(page.locator('[data-testid="stage"] app-site-home-fluid-backdrop')).toHaveCSS(
-    'background-color',
-    'rgb(4, 4, 26)',
-  );
-  await expect(page.locator('h2.on')).toHaveCount(0);
+  await expect(page.locator('[data-testid="stage"] .jr-fluid-backdrop')).toHaveCSS('background-color', 'rgb(4, 4, 26)');
+  await expect(page.locator('h2.jr-fluid-text--on')).toHaveCount(0);
   await expectNoAccessibilityViolations(page);
 });
 

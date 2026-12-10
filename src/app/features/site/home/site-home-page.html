@@ -1,4 +1,4 @@
-<app-site-home-fluid-halo />
+<div jr-fluid-halo></div>
 <app-site-home-nav [lang]="lang()" />
 <div class="top">
   <app-site-home-hero [availability]="availability" [lang]="lang()" />
@@ -7,10 +7,55 @@
   </div>
 </div>
 <main id="main-content">
-  <app-site-home-skills class="sec" data-testid="section" [attr.id]="sections.skills[lang()]" />
-  <app-site-home-projects class="sec" data-testid="section" [attr.id]="sections.projects[lang()]" />
-  <app-site-home-experiences class="sec" data-testid="section" [attr.id]="sections.experiences[lang()]" />
-  <app-site-home-certifications class="sec" data-testid="section" [attr.id]="sections.certifications[lang()]" />
-  <app-site-home-articles class="sec" data-testid="section" [attr.id]="sections.articles[lang()]" />
+  <section
+    data-testid="section"
+    jr-section
+    [attr.id]="sections.skills[lang()]"
+    [index]="0"
+    [lede]="'site.home.skills.lede' | transloco"
+    [title]="'site.home.skills.title' | transloco"
+  >
+    <app-site-home-skills />
+  </section>
+  <section
+    data-testid="section"
+    jr-section
+    [attr.id]="sections.projects[lang()]"
+    [index]="1"
+    [lede]="'site.home.projects.lede' | transloco"
+    [title]="'site.home.projects.title' | transloco"
+  >
+    <app-site-home-projects />
+  </section>
+  <section
+    data-testid="section"
+    jr-section
+    [attr.id]="sections.experiences[lang()]"
+    [index]="2"
+    [lede]="'site.home.experiences.lede' | transloco"
+    [title]="'site.home.experiences.title' | transloco"
+  >
+    <app-site-home-experiences />
+  </section>
+  <section
+    data-testid="section"
+    jr-section
+    [attr.id]="sections.certifications[lang()]"
+    [index]="3"
+    [lede]="'site.home.certifications.lede' | transloco"
+    [title]="'site.home.certifications.title' | transloco"
+  >
+    <app-site-home-certifications />
+  </section>
+  <section
+    data-testid="section"
+    jr-section
+    [attr.id]="sections.articles[lang()]"
+    [index]="4"
+    [lede]="'site.home.articles.lede' | transloco"
+    [title]="'site.home.articles.title' | transloco"
+  >
+    <app-site-home-articles />
+  </section>
 </main>
 <app-site-home-contact data-testid="contact" [attr.id]="sections.contact[lang()]" [lang]="lang()" />

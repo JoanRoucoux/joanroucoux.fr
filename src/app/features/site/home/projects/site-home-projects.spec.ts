@@ -1,5 +1,4 @@
 import { provideZonelessChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
 
 import { provideTranslocoScope } from '@jsverse/transloco';
 import { render, screen, within } from '@testing-library/angular';
@@ -7,8 +6,6 @@ import userEvent from '@testing-library/user-event';
 
 import { getTranslocoTestingModule } from '@shared/testing/transloco-testing';
 
-import { FluidAtlas } from '../fluid/fluid-atlas';
-import { FluidLoop } from '../fluid/fluid-loop';
 import { HOME_LINKS } from '../site-home-links';
 import { SiteHomeProjects } from './site-home-projects';
 
@@ -16,26 +13,12 @@ describe('SiteHomeProjects', () => {
   const renderProjects = (): Promise<unknown> =>
     render(SiteHomeProjects, {
       imports: [getTranslocoTestingModule()],
-      providers: [
-        provideZonelessChangeDetection(),
-        provideRouter([]),
-        provideTranslocoScope('site'),
-        FluidLoop,
-        FluidAtlas,
-      ],
+      providers: [provideZonelessChangeDetection(), provideTranslocoScope('site')],
     });
 
-  const desktopShot = (): HTMLElement => screen.getByTestId('cairn-desktop-shot');
-  const mobileShot = (): HTMLElement => screen.getByTestId('cairn-mobile-shot');
-
-  it('should render the section head first and one content element after it', async () => {
-    await renderProjects();
-
-    const head = screen.getByTestId('section-head');
-    expect(head).toHaveTextContent('site.home.projects.title');
-    expect(head.parentElement?.children).toHaveLength(2);
-    expect(head.nextElementSibling).toBe(screen.getByTestId('projects-content'));
-  });
+  const desktopShot = (): HTMLElement =>
+    document.querySelector<HTMLElement>('.jr-showcase__browser .jr-showcase__shot')!;
+  const mobileShot = (): HTMLElement => document.querySelector<HTMLElement>('.jr-showcase__phone .jr-showcase__shot')!;
 
   it('should switch the Cairn screen with the tabs and the arrow keys', async () => {
     const user = userEvent.setup();

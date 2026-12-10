@@ -2,7 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import { provideTranslocoScope } from '@jsverse/transloco';
-import { type RenderResult, render, screen } from '@testing-library/angular';
+import { type RenderResult, render, screen, within } from '@testing-library/angular';
 
 import { getTranslocoTestingModule } from '@shared/testing/transloco-testing';
 
@@ -22,10 +22,10 @@ describe('SiteHomePage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Joan Roucoux');
   });
 
-  it('should mount the halo first, flat and hidden from assistive technologies', async () => {
+  it('should mount the halo first, flat without WebGL and hidden from assistive technologies', async () => {
     const { container } = await renderPage();
 
-    const halo = container.querySelector('app-site-home-fluid-halo');
+    const halo = container.querySelector('.jr-fluid-halo');
     expect(halo).toHaveAttribute('data-fluid', 'flat');
     expect(halo).toHaveAttribute('aria-hidden', 'true');
     expect(container.firstElementChild).toBe(halo);
@@ -58,6 +58,20 @@ describe('SiteHomePage', () => {
       'articles',
     ]);
     expect(screen.getByRole('main')).toContainElement(sections[0]!);
+    sections.forEach((section) => expect(section).toHaveClass('jr-section'));
+  });
+
+  it('should give each section its title and lede from the library head', async () => {
+    await renderPage();
+
+    const heads = within(screen.getByRole('main')).getAllByRole('heading', { level: 2 });
+    expect(heads.map((head) => head.textContent)).toEqual([
+      'site.home.skills.title',
+      'site.home.projects.title',
+      'site.home.experiences.title',
+      'site.home.certifications.title',
+      'site.home.articles.title',
+    ]);
   });
 
   it('should end with the contact block, which holds the only footer', async () => {

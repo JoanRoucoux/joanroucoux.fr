@@ -1,13 +1,10 @@
 import { provideZonelessChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
 
 import { provideTranslocoScope } from '@jsverse/transloco';
 import { render, screen } from '@testing-library/angular';
 
 import { getTranslocoTestingModule } from '@shared/testing/transloco-testing';
 
-import { FluidAtlas } from '../fluid/fluid-atlas';
-import { FluidLoop } from '../fluid/fluid-loop';
 import { HOME_LINKS } from '../site-home-links';
 import { SiteHomeCertifications } from './site-home-certifications';
 
@@ -15,23 +12,8 @@ describe('SiteHomeCertifications', () => {
   const renderCertifications = (): Promise<unknown> =>
     render(SiteHomeCertifications, {
       imports: [getTranslocoTestingModule()],
-      providers: [
-        provideZonelessChangeDetection(),
-        provideRouter([]),
-        provideTranslocoScope('site'),
-        FluidLoop,
-        FluidAtlas,
-      ],
+      providers: [provideZonelessChangeDetection(), provideTranslocoScope('site')],
     });
-
-  it('should render the section head first and one content element after it', async () => {
-    await renderCertifications();
-
-    const head = screen.getByTestId('section-head');
-    expect(head).toHaveTextContent('site.home.certifications.title');
-    expect(head.parentElement?.children).toHaveLength(2);
-    expect(head.nextElementSibling).toHaveClass('certs');
-  });
 
   it('should render four cards', async () => {
     await renderCertifications();

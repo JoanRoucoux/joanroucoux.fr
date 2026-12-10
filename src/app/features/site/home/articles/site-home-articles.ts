@@ -1,18 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, computed } from '@angular/core';
 
-import { TranslocoPipe } from '@jsverse/transloco';
+import { JrArticleList } from '@joanroucoux/jr-ui/article-list';
 
-import { SiteHomeExternalIcon } from '../external-icon/site-home-external-icon';
-import { SiteHomeSectionHead } from '../section-head/site-home-section-head';
-import { SiteHomeTechList } from '../tech/site-home-tech-list';
+import { injectHomeTranslate } from '../home-translate';
+import { techItems } from '../tech/tech-items';
 import { ARTICLES } from './articles';
 
 @Component({
   selector: 'app-site-home-articles',
-  imports: [TranslocoPipe, SiteHomeExternalIcon, SiteHomeSectionHead, SiteHomeTechList],
+  imports: [JrArticleList],
   templateUrl: './site-home-articles.html',
   styleUrl: './site-home-articles.css',
 })
 export class SiteHomeArticles {
-  protected readonly articles = ARTICLES;
+  readonly #translate = injectHomeTranslate();
+
+  protected readonly newTabLabel = computed(() => this.#translate('site.home.newTab'));
+  protected readonly readLabel = computed(() => this.#translate('site.home.articles.read'));
+  protected readonly items = computed(() =>
+    ARTICLES.map((article) => ({
+      id: article.id,
+      date: this.#translate('site.home.articles.items.' + article.id + '.date'),
+      title: this.#translate('site.home.articles.items.' + article.id + '.title'),
+      href: article.url,
+      techs: techItems(article.techs, this.#translate),
+    })),
+  );
 }

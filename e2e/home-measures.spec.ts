@@ -15,7 +15,7 @@ const measure = (): Measures => {
   const root = document.documentElement;
   const sheet = box(one('fact-sheet'));
   const sections = [...document.querySelectorAll('[data-testid="section"]')];
-  const head = (section: Element): Element => section.querySelector('[data-testid="section-head"]')!;
+  const head = (section: Element): Element => section.querySelector('.jr-section-head')!;
   let previous = sheet.bottom;
   const gaps = sections.map((section) => {
     const gap = Math.round(box(head(section)).top - previous);
@@ -30,7 +30,7 @@ const measure = (): Measures => {
     heads: sections.map((section) =>
       Math.round(box(head(section).nextElementSibling!).top - box(head(section)).bottom),
     ),
-    ledes: [...document.querySelectorAll('[data-testid="lede"]')].map((lede) =>
+    ledes: [...document.querySelectorAll('.jr-section-head__lede')].map((lede) =>
       Math.round(box(lede).height / parseFloat(getComputedStyle(lede).lineHeight)),
     ),
     over: root.scrollWidth - root.clientWidth,

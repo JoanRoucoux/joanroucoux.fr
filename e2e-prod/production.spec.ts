@@ -45,7 +45,7 @@ test.describe('without JavaScript', () => {
       await page.goto(path);
 
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      await expect(page.locator('[data-testid="stage"] app-site-home-fluid-backdrop')).toHaveCSS(
+      await expect(page.locator('[data-testid="stage"] .jr-fluid-backdrop')).toHaveCSS(
         'background-color',
         'rgb(4, 4, 26)',
       );
