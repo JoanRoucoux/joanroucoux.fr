@@ -8,7 +8,6 @@ import { type SiteLang } from '@core/i18n/site-lang';
 
 import { getTranslocoTestingModule } from '@shared/testing/transloco-testing';
 
-import { FluidLoop } from '../fluid/fluid-loop';
 import { HOME_LINKS } from '../site-home-links';
 import { SiteHomeContact } from './site-home-contact';
 
@@ -17,7 +16,7 @@ describe('SiteHomeContact', () => {
     render(SiteHomeContact, {
       imports: [getTranslocoTestingModule()],
       inputs: { lang },
-      providers: [provideZonelessChangeDetection(), provideRouter([]), provideTranslocoScope('site'), FluidLoop],
+      providers: [provideZonelessChangeDetection(), provideRouter([]), provideTranslocoScope('site')],
     });
 
   it('should title the block with a level 2 heading', async () => {
@@ -49,12 +48,12 @@ describe('SiteHomeContact', () => {
     expect(link).toHaveAttribute('rel', 'noopener');
   });
 
-  it('should mount a flat backdrop and keep the footer landmark', async () => {
+  it('should mount a flat backdrop in the contact stage and keep the footer landmark', async () => {
     const { container } = await renderContact();
 
-    expect(container.querySelector('app-site-home-fluid-backdrop')).toHaveAttribute('data-fluid', 'flat');
+    expect(container.querySelector('[data-fluid]')).toHaveAttribute('data-fluid', 'flat');
     expect(container.querySelector('section')).toBeNull();
-    expect(container.querySelector('app-site-home-fluid-backdrop')?.parentElement).toHaveClass('contact');
+    expect(container.querySelector('[data-fluid]')?.parentElement).toHaveClass('jr-fluid-stage--contact');
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
 });

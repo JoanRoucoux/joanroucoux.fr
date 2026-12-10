@@ -1,28 +1,46 @@
-<div class="contact">
-  <app-site-home-fluid-backdrop [edge]="-1" />
-  <div class="scrim"></div>
-  <div class="c-inner">
-    <h2 class="display">{{ 'site.home.contact.title' | transloco }}</h2>
-    <p class="role">{{ 'site.home.contact.question' | transloco }}</p>
-    <p class="cta">
-      <a class="btn white" [href]="'mailto:' + links.email">{{ links.email }}</a>
-      <a class="btn glass-d" rel="noopener" target="_blank" [href]="links.linkedin">
-        {{ 'site.home.contact.linkedin' | transloco }}
-        <app-site-home-external-icon />
-      </a>
-      <a class="btn glass-d" rel="noopener" target="_blank" [href]="links.github">
-        {{ 'site.home.contact.github' | transloco }}
-        <app-site-home-external-icon />
-      </a>
-      <a class="btn glass-d" rel="noopener" target="_blank" [href]="links.devto">
-        {{ 'site.home.contact.devto' | transloco }}
-        <app-site-home-external-icon />
-      </a>
-      <a class="btn glass-d" rel="noopener" target="_blank" [href]="links.cv">
-        {{ 'site.home.contact.cv' | transloco }}
-        <app-site-home-external-icon />
-      </a>
-    </p>
+<div jr-fluid-stage variant="contact">
+  <div
+    jr-contact-intro
+    [text]="'site.home.contact.question' | transloco"
+    [title]="'site.home.contact.title' | transloco"
+  >
+    <a data-slot="actions" jr-button [href]="'mailto:' + links.email">{{ links.email }}</a>
+    <a
+      data-slot="actions"
+      external
+      jr-button
+      variant="glass-dark"
+      [href]="links.linkedin"
+      [newTabLabel]="'site.home.newTab' | transloco"
+      >{{ 'site.home.contact.linkedin' | transloco }}</a
+    >
+    <a
+      data-slot="actions"
+      external
+      jr-button
+      variant="glass-dark"
+      [href]="links.github"
+      [newTabLabel]="'site.home.newTab' | transloco"
+      >{{ 'site.home.contact.github' | transloco }}</a
+    >
+    <a
+      data-slot="actions"
+      external
+      jr-button
+      variant="glass-dark"
+      [href]="links.devto"
+      [newTabLabel]="'site.home.newTab' | transloco"
+      >{{ 'site.home.contact.devto' | transloco }}</a
+    >
+    <a
+      data-slot="actions"
+      external
+      jr-button
+      variant="glass-dark"
+      [href]="links.cv"
+      [newTabLabel]="'site.home.newTab' | transloco"
+      >{{ 'site.home.contact.cv' | transloco }}</a
+    >
   </div>
   <app-site-home-footer [lang]="lang()" />
 </div>

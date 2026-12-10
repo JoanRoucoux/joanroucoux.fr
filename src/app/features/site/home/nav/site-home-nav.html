@@ -1,6 +1,13 @@
-<nav class="nav" [attr.aria-label]="'site.home.nav.label' | transloco">
-  @for (id of sections; track id) {
-    <a class="link" [fragment]="fragment(id)" [routerLink]="homeUrl()">{{ 'site.home.nav.' + id | transloco }}</a>
-  }
-  <app-lang-switch class="lang" page="home" [lang]="lang()" />
+<nav
+  fixed
+  jr-nav-pill
+  [label]="'site.home.nav.label' | transloco"
+  [links]="[
+    { label: 'site.home.nav.skills' | transloco, href: href()('skills') },
+    { label: 'site.home.nav.projects' | transloco, href: href()('projects') },
+    { label: 'site.home.nav.experiences' | transloco, href: href()('experiences') },
+    { label: 'site.home.nav.contact' | transloco, href: href()('contact') },
+  ]"
+>
+  <app-lang-switch page="home" [lang]="lang()" />
 </nav>

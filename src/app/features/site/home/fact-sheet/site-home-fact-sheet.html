@@ -1,18 +1,17 @@
-<dl class="fiche glass" data-testid="fact-sheet">
-  <div>
-    <dt>{{ 'site.home.facts.' + missionKey() | transloco }}</dt>
-    <dd>{{ 'site.home.facts.' + missionKey() + 'Value' | transloco }}</dd>
-  </div>
-  <div>
-    <dt>{{ 'site.home.facts.experience' | transloco }}</dt>
-    <dd>{{ 'site.home.facts.experienceValue' | transloco: { years: years() } }}</dd>
-  </div>
-  <div>
-    <dt>{{ 'site.home.facts.location' | transloco }}</dt>
-    <dd>{{ 'site.home.facts.locationValue' | transloco }}</dd>
-  </div>
-  <div>
-    <dt>{{ 'site.home.facts.stack' | transloco }}</dt>
-    <dd>{{ 'site.home.facts.stackValue' | transloco }}</dd>
-  </div>
-</dl>
+<dl
+  class="fiche"
+  data-testid="fact-sheet"
+  jr-fact-sheet
+  [facts]="[
+    {
+      label: 'site.home.facts.' + missionKey() | transloco,
+      value: 'site.home.facts.' + missionKey() + 'Value' | transloco,
+    },
+    {
+      label: 'site.home.facts.experience' | transloco,
+      value: 'site.home.facts.experienceValue' | transloco: { years: years() },
+    },
+    { label: 'site.home.facts.location' | transloco, value: 'site.home.facts.locationValue' | transloco },
+    { label: 'site.home.facts.stack' | transloco, value: 'site.home.facts.stackValue' | transloco },
+  ]"
+></dl>

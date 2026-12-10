@@ -1,4 +1,6 @@
-export type TechDef = { readonly label?: string; readonly icon?: string };
+import type { JrTechIcon } from '@joanroucoux/jr-ui/tech-badge';
+
+export type TechDef = { readonly label?: string; readonly icon?: JrTechIcon };
 
 export const TECH = {
   angular: { label: 'Angular', icon: 'angular' },

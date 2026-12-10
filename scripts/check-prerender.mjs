@@ -51,10 +51,13 @@ for (const [path, html, lang] of [
   ['index.html', home, 'fr'],
   ['en/index.html', english, 'en'],
 ]) {
-  const flat = html.match(/data-fluid="flat"/g)?.length ?? 0;
-  if (flat !== 3) fail(`${path} has ${flat} data-fluid="flat", expected 3`);
+  const surfaces = (state) => html.match(new RegExp(String.raw`<[^>]*\sdata-fluid="${state}"`, 'g'))?.length ?? 0;
+  if (surfaces('flat') !== 0) fail(`${path} has ${surfaces('flat')} data-fluid="flat", expected 0`);
+  if (surfaces('pending') !== 8) fail(`${path} has ${surfaces('pending')} data-fluid="pending", expected 8`);
+  if (surfaces('live') !== 0) fail(`${path} has ${surfaces('live')} data-fluid="live", expected 0`);
   for (const [, attributes] of html.matchAll(/<h2\b([^>]*)>/g)) {
-    if (/\bclass="[^"]*\bon\b[^"]*"/.test(attributes)) fail(`${path} has an h2 drawn as on (${attributes.trim()})`);
+    if (/\bclass="[^"]*\bjr-fluid-text--on\b[^"]*"/.test(attributes))
+      fail(`${path} has an h2 drawn as live (${attributes.trim()})`);
   }
   for (const id of sections[lang]) {
     if (!new RegExp(`\\sid="${id}"`).test(html)) fail(`${path} has no element with id "${id}"`);

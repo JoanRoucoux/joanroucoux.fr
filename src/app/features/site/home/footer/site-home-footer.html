@@ -1,15 +1,13 @@
-<footer class="foot glass-d">
-  <p class="who">
-    <b>Joan Roucoux</b>
-    <span>{{ 'site.home.hero.role' | transloco }}</span>
-  </p>
-  <p class="fnav">
-    @for (id of sections; track id) {
-      <a [fragment]="fragment(id)" [routerLink]="homeUrl()">{{ 'site.home.footer.' + id | transloco }}</a>
-    }
-  </p>
-  <p class="legal">
-    <span>JR Consulting, {{ year }}</span>
-    <a [routerLink]="legalUrl()">{{ 'site.home.footer.legal' | transloco }}</a>
-  </p>
-</footer>
+<footer
+  jr-footer-bar
+  [legal]="{ label: 'site.home.footer.legal' | transloco, href: legalUrl() }"
+  [links]="[
+    { label: 'site.home.footer.skills' | transloco, href: href()('skills') },
+    { label: 'site.home.footer.projects' | transloco, href: href()('projects') },
+    { label: 'site.home.footer.experiences' | transloco, href: href()('experiences') },
+    { label: 'site.home.footer.articles' | transloco, href: href()('articles') },
+  ]"
+  [name]="name"
+  [owner]="owner"
+  [role]="'site.home.hero.role' | transloco"
+></footer>

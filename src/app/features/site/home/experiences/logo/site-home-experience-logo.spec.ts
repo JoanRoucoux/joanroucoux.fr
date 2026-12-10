@@ -23,7 +23,7 @@ describe('SiteHomeExperienceLogo', () => {
   it('should render the Societe Generale tile as a labelled image role', async () => {
     await renderLogo('sg');
 
-    expect(screen.getByRole('img', { name: 'Organisation' })).toHaveClass('logo', 'sg');
+    expect(screen.getByRole('img', { name: 'Organisation' })).toHaveClass('jr-logo-tile');
   });
 
   it('should write the name inside the Orange tile', async () => {
@@ -36,6 +36,6 @@ describe('SiteHomeExperienceLogo', () => {
     await renderLogo('cap');
 
     expect(screen.queryByRole('img')).toBeNull();
-    expect(document.querySelector('.logo.cap')).toHaveAttribute('aria-hidden', 'true');
+    expect(document.querySelector('.jr-logo-tile')).toHaveAttribute('aria-hidden', 'true');
   });
 });

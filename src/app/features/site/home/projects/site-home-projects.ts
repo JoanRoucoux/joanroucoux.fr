@@ -1,52 +1,69 @@
-import { Component, type ElementRef, Injector, afterNextRender, inject, signal, viewChildren } from '@angular/core';
+import { Component, Injector, afterNextRender, computed, inject, signal, viewChildren } from '@angular/core';
 
+import { JrButton } from '@joanroucoux/jr-ui/button';
+import { JrCardGrid } from '@joanroucoux/jr-ui/card-grid';
+import { JrProjectCard } from '@joanroucoux/jr-ui/project-card';
+import { JrShowcase } from '@joanroucoux/jr-ui/showcase';
 import { TranslocoPipe } from '@jsverse/transloco';
 
-import { SiteHomeExternalIcon } from '../external-icon/site-home-external-icon';
-import { SiteHomeSectionHead } from '../section-head/site-home-section-head';
+import { injectHomeTranslate } from '../home-translate';
 import { HOME_LINKS } from '../site-home-links';
-import { SiteHomeTechList } from '../tech/site-home-tech-list';
-import { CAIRN, type CairnScreen, PROJECT_CARDS } from './projects';
+import { techItems } from '../tech/tech-items';
+import { CAIRN, PROJECT_CARDS } from './projects';
 
 @Component({
   selector: 'app-site-home-projects',
-  imports: [TranslocoPipe, SiteHomeExternalIcon, SiteHomeSectionHead, SiteHomeTechList],
+  imports: [TranslocoPipe, JrButton, JrCardGrid, JrProjectCard, JrShowcase],
   templateUrl: './site-home-projects.html',
   styleUrl: './site-home-projects.css',
 })
 export class SiteHomeProjects {
-  protected readonly cairn = CAIRN;
-  protected readonly links = HOME_LINKS;
-  protected readonly visibleCards = PROJECT_CARDS.filter((card) => !card.more);
-  protected readonly extraCards = PROJECT_CARDS.filter((card) => card.more);
-  protected readonly screen = signal<CairnScreen>('dashboard');
-  protected readonly revealed = signal(false);
-
+  readonly #translate = injectHomeTranslate();
   readonly #injector = inject(Injector);
-  private readonly tabs = viewChildren<ElementRef<HTMLButtonElement>>('tab');
-  private readonly extraTitles = viewChildren<ElementRef<HTMLElement>>('extraTitle');
 
-  protected onTabKeydown(event: KeyboardEvent): void {
-    const screens = this.cairn.screens;
-    const current = screens.indexOf(this.screen());
-    const last = screens.length - 1;
-    const targets: Record<string, number> = {
-      ArrowRight: current === last ? 0 : current + 1,
-      ArrowLeft: current === 0 ? last : current - 1,
-      Home: 0,
-      End: last,
-    };
-    const target = targets[event.key];
-    if (target === undefined) {
-      return;
-    }
-    event.preventDefault();
-    this.screen.set(screens[target]!);
-    this.tabs()[target]!.nativeElement.focus();
-  }
+  protected readonly revealed = signal(false);
+  protected readonly newTabLabel = computed(() => this.#translate('site.home.newTab'));
+  protected readonly cairnTechs = computed(() => techItems(CAIRN.techs, this.#translate));
+  protected readonly cairnLinks = computed(() =>
+    (['back', 'front', 'storybook'] as const).map((key) => ({
+      label: this.#translate('site.home.projects.cairn.links.' + key),
+      href: HOME_LINKS.cairn[key],
+      external: true,
+    })),
+  );
+  protected readonly cairnScreens = computed(() =>
+    CAIRN.screens.map((name) => ({
+      id: name,
+      label: this.#translate('site.home.projects.cairn.screens.' + name),
+      desktop: {
+        src: `/images/cairn/${name}-desktop.webp`,
+        alt: this.#translate(`site.home.projects.cairn.alt.${name}.desktop`),
+      },
+      mobile: {
+        src: `/images/cairn/${name}-mobile.webp`,
+        alt: this.#translate(`site.home.projects.cairn.alt.${name}.mobile`),
+      },
+    })),
+  );
+  protected readonly cards = computed(() =>
+    PROJECT_CARDS.map((card) => ({
+      id: card.id,
+      more: card.more,
+      title: this.#translate(`site.home.projects.cards.${card.id}.title`),
+      description: this.#translate(`site.home.projects.cards.${card.id}.description`),
+      techs: techItems(card.techs, this.#translate),
+      links: [
+        { label: this.#translate('site.home.projects.code'), href: HOME_LINKS.projects[card.id], external: true },
+      ],
+    })),
+  );
+  protected readonly visibleCards = computed(() => this.cards().filter((card) => !card.more));
+  protected readonly extraCards = computed(() => this.cards().filter((card) => card.more));
+
+  private readonly extraCardRefs = viewChildren<JrProjectCard>('extraCard');
 
   protected reveal(): void {
     this.revealed.set(true);
-    afterNextRender(() => this.extraTitles()[0]!.nativeElement.focus(), { injector: this.#injector });
+    afterNextRender(() => this.extraCardRefs()[0]!.focusTitle(), { injector: this.#injector });
   }
 }

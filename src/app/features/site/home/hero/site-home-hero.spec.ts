@@ -9,7 +9,6 @@ import { type SiteLang } from '@core/i18n/site-lang';
 import { getTranslocoTestingModule } from '@shared/testing/transloco-testing';
 
 import { type Availability } from '../availability';
-import { FluidLoop } from '../fluid/fluid-loop';
 import { HOME_LINKS } from '../site-home-links';
 import { SiteHomeHero } from './site-home-hero';
 
@@ -21,7 +20,7 @@ describe('SiteHomeHero', () => {
     render(SiteHomeHero, {
       imports: [getTranslocoTestingModule()],
       inputs: { lang, availability },
-      providers: [provideZonelessChangeDetection(), provideRouter([]), provideTranslocoScope('site'), FluidLoop],
+      providers: [provideZonelessChangeDetection(), provideRouter([]), provideTranslocoScope('site')],
     });
 
   it('should name the person in the heading', async () => {
@@ -31,13 +30,13 @@ describe('SiteHomeHero', () => {
   });
 
   it.each([
-    [{ state: 'mission' }, 'site.home.hero.badge.mission', 'amber'],
-    [{ state: 'available' }, 'site.home.hero.badge.available', 'green'],
-  ] as const)('should show the badge of %j', async (availability, key, tone) => {
+    [{ state: 'mission' }, 'site.home.hero.badge.mission', 'away'],
+    [{ state: 'available' }, 'site.home.hero.badge.available', 'available'],
+  ] as const)('should show the badge of %j', async (availability, key, status) => {
     await renderHero({ availability });
 
-    const badge = screen.getByText(key).closest('[data-tone]');
-    expect(badge).toHaveAttribute('data-tone', tone);
+    const badge = screen.getByText(key).closest('[data-status]');
+    expect(badge).toHaveAttribute('data-status', status);
   });
 
   it('should keep the contact link on the page of the language', async () => {

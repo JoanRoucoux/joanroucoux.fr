@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, computed } from '@angular/core';
 
-import { TranslocoPipe } from '@jsverse/transloco';
+import { JrTimeline, JrTimelineItem } from '@joanroucoux/jr-ui/timeline';
 
-import { SiteHomeSectionHead } from '../section-head/site-home-section-head';
-import { SiteHomeTechList } from '../tech/site-home-tech-list';
+import { injectHomeTranslate } from '../home-translate';
+import { techItems } from '../tech/tech-items';
 import { EXPERIENCES } from './experiences';
 import { SiteHomeExperienceLogo } from './logo/site-home-experience-logo';
 
@@ -11,15 +11,36 @@ const keys = (count: number): number[] => Array.from({ length: count }, (_, inde
 
 @Component({
   selector: 'app-site-home-experiences',
-  imports: [TranslocoPipe, SiteHomeExperienceLogo, SiteHomeSectionHead, SiteHomeTechList],
+  imports: [JrTimeline, JrTimelineItem, SiteHomeExperienceLogo],
   templateUrl: './site-home-experiences.html',
   styleUrl: './site-home-experiences.css',
 })
 export class SiteHomeExperiences {
-  protected readonly entries = EXPERIENCES.map((experience) => ({
-    ...experience,
-    pointKeys: keys(experience.points),
-    detailKeys: keys(experience.details),
-    factKeys: keys(experience.facts),
-  }));
+  readonly #translate = injectHomeTranslate();
+
+  protected readonly entries = computed(() =>
+    EXPERIENCES.map((experience) => {
+      const base = 'site.home.experiences.items.' + experience.id;
+      return {
+        id: experience.id,
+        logo: experience.logo,
+        organisation: this.#translate(base + '.org'),
+        role: this.#translate(base + '.role'),
+        date: this.#translate(base + '.when'),
+        points: keys(experience.points).map((point) => this.#translate(`${base}.points.${point}`)),
+        details:
+          experience.details > 0
+            ? {
+                label: this.#translate('site.home.experiences.more'),
+                points: keys(experience.details).map((detail) => this.#translate(`${base}.details.${detail}`)),
+              }
+            : undefined,
+        techs: techItems(experience.techs, this.#translate),
+        figures: keys(experience.facts).map((fact) => ({
+          value: this.#translate(`${base}.facts.${fact}.value`),
+          label: this.#translate(`${base}.facts.${fact}.label`),
+        })),
+      };
+    }),
+  );
 }

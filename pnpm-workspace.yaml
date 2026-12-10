@@ -3,4 +3,6 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
+minimumReleaseAgeExclude:
+  - '@joanroucoux/jr-ui'
 saveExact: true
