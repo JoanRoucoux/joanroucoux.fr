@@ -90,6 +90,15 @@ for (const loc of ['https://joanroucoux.fr/', 'https://joanroucoux.fr/en']) {
 }
 for (const lang of ['fr', 'en']) expectIncludes('sitemap.xml', sitemap, `hreflang="${lang}"`);
 if (/\/(mentions-legales|en\/legal|404)</.test(sitemap)) fail('sitemap.xml lists a noindex page');
+const indexable = htmlFiles(root)
+  .filter((file) => file.endsWith('index.html'))
+  .map((file) => readFileSync(file, 'utf8'))
+  .filter((html) => !html.includes('content="noindex"'))
+  .map((html) => html.match(/<link rel="canonical" href="([^"]*)"/)?.[1])
+  .filter(Boolean)
+  .sort();
+const listed = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, loc]) => loc).sort();
+if (indexable.join() !== listed.join()) fail(`sitemap.xml lists ${listed} instead of ${indexable}`);
 
 try {
   const manifest = JSON.parse(read('manifest.webmanifest'));
@@ -98,6 +107,9 @@ try {
   }
   if (!manifest.name || !manifest.theme_color || !manifest.background_color) {
     fail('manifest.webmanifest lacks name, theme_color or background_color');
+  }
+  if (!home.includes(`<meta content="${manifest.theme_color}" name="theme-color">`)) {
+    fail('index.html theme-color differs from manifest.webmanifest theme_color');
   }
 } catch {
   fail('manifest.webmanifest is not valid JSON');
