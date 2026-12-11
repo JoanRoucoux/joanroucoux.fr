@@ -1,8 +1,10 @@
+import { SITE_PROFILE } from '../contract/site-profile';
+
 export const HOME_LINKS = {
-  email: 'joan.roucoux@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/joanroucoux/',
-  github: 'https://github.com/JoanRoucoux',
-  devto: 'https://dev.to/joanroucoux',
+  email: SITE_PROFILE.email,
+  linkedin: SITE_PROFILE.linkedin,
+  github: SITE_PROFILE.github,
+  devto: SITE_PROFILE.devto,
   cv: '/cv/joan-roucoux.pdf',
   cairn: {
     back: 'https://github.com/JoanRoucoux/cairn',

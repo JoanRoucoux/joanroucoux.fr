@@ -1,12 +1,13 @@
+<app-site-skip-link />
 <div jr-fluid-halo></div>
 <app-site-home-nav [lang]="lang()" />
 <div class="top">
   <app-site-home-hero [availability]="availability" [lang]="lang()" />
-  <div class="fiche-slot">
+  <div class="fiche-slot" role="region" [attr.aria-label]="'site.home.facts.label' | transloco">
     <app-site-home-fact-sheet [availability]="availability" [years]="years" />
   </div>
 </div>
-<main id="main-content">
+<main tabindex="-1" [id]="mainId">
   <section
     data-testid="section"
     jr-section

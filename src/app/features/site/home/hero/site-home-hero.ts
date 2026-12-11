@@ -8,9 +8,9 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { type SiteLang } from '@core/i18n/site-lang';
 
 import { SITE_PATHS } from '../../contract/site-paths';
+import { HOME_SECTIONS } from '../../site-sections';
 import { type Availability, availabilityBadge } from '../availability';
 import { HOME_LINKS } from '../site-home-links';
-import { HOME_SECTIONS } from '../site-home-sections';
 
 @Component({
   selector: 'app-site-home-hero',

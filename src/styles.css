@@ -1,11 +1,12 @@
-@import 'tailwindcss';
-
 @font-face {
   font-family: 'Bricolage Grotesque';
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
   src: url('/fonts/BricolageGrotesque-opsz-wght.woff2') format('woff2');
+  unicode-range:
+    U+0020-007E, U+00A0, U+00A9, U+00AB, U+00B7, U+00BB, U+00C0-00F6, U+00F8-00FF, U+0152-0153, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2026, U+20AC;
 }
 
 @font-face {
@@ -14,6 +15,9 @@
   font-weight: 100 900;
   font-display: swap;
   src: url('/fonts/Geist-wght.woff2') format('woff2');
+  unicode-range:
+    U+0020-007E, U+00A0, U+00A9, U+00AB, U+00B7, U+00BB, U+00C0-00F6, U+00F8-00FF, U+0152-0153, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2026, U+20AC;
 }
 
 @font-face {
@@ -22,10 +26,7 @@
   font-weight: 700;
   font-display: swap;
   src: url('/fonts/Rubik-700.woff2') format('woff2');
-}
-
-@theme {
-  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  unicode-range: U+0020-007E, U+00A0, U+2013-2014, U+2019, U+2026;
 }
 
 :root {
@@ -40,11 +41,6 @@
   --sec: var(--s8);
   --fh: 124px;
   --t-body: 17px;
-  --background: var(--ground);
-  --foreground: var(--ink);
-  --muted-foreground: var(--soft);
-  --primary: var(--ink);
-  --primary-foreground: #fff;
 }
 
 @media (max-width: 1000px) {
@@ -78,8 +74,8 @@
     font-size: var(--t-body);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
-    color: var(--foreground);
-    background-color: var(--background);
+    color: var(--ink);
+    background-color: var(--ground);
     overflow-x: hidden;
   }
 
@@ -87,6 +83,26 @@
     outline: 2px solid currentColor;
     outline-offset: 3px;
   }
+
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+
+  main:focus {
+    outline: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

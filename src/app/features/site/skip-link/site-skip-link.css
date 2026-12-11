@@ -1,0 +1,28 @@
+:host {
+  display: contents;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 40;
+  padding: 14px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: var(--t-btn);
+  font-weight: var(--t-btn-weight);
+  line-height: var(--t-btn-lh);
+  text-decoration: none;
+  translate: 0 calc(-100% - var(--space-4));
+}
+
+.skip-link:focus-visible {
+  translate: 0 0;
+  outline: 2px solid transparent;
+  box-shadow:
+    0 0 0 2px var(--white),
+    0 0 0 4px var(--ink);
+}

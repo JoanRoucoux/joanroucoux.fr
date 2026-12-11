@@ -10,11 +10,8 @@
     },
     "notFound": {
       "title": "Page introuvable | Joan Roucoux"
-    }
-  },
-  "notFound": {
-    "title": "Page introuvable",
-    "description": "La page demandée n'existe pas.",
-    "home": "Retour à l'accueil"
+    },
+    "imageAlt": "Joan Roucoux, développeur full stack senior freelance, en lettres blanches sur un fond de formes fluides bleues et roses",
+    "jobTitle": "Développeur full stack senior freelance"
   }
 }

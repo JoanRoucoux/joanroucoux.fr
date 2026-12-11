@@ -1,6 +1,20 @@
 {
+  "skip": "Skip to content",
+  "frame": {
+    "navLabel": "Main navigation",
+    "home": "Home"
+  },
   "footer": {
+    "skills": "Skills",
+    "projects": "Projects",
+    "experiences": "Experience",
+    "articles": "Articles",
     "legal": "Legal notice"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The requested page does not exist.",
+    "home": "Back to home"
   },
   "legal": {
     "title": "Legal notice",
@@ -54,6 +68,7 @@
       "cv": "Download my CV"
     },
     "facts": {
+      "label": "Key facts",
       "currentMission": "Current assignment",
       "currentMissionValue": "Caisse des Dépôts, since June 2025",
       "lastMission": "Last assignment",
@@ -276,13 +291,6 @@
       "github": "GitHub",
       "devto": "Dev.to",
       "cv": "Download my CV"
-    },
-    "footer": {
-      "skills": "Skills",
-      "projects": "Projects",
-      "experiences": "Experience",
-      "articles": "Articles",
-      "legal": "Legal notice"
     },
     "newTab": "(new tab)",
     "tech": {

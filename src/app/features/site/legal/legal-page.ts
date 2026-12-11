@@ -4,12 +4,13 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { LanguageStore } from '@core/i18n/language-store';
 
-import { SiteFooter } from '../footer/site-footer';
+import { SiteFrame } from '../frame/site-frame';
 
 @Component({
   selector: 'app-legal-page',
-  imports: [TranslocoPipe, SiteFooter],
+  imports: [TranslocoPipe, SiteFrame],
   templateUrl: './legal-page.html',
+  styleUrl: './legal-page.css',
 })
 export class LegalPage {
   protected readonly lang = inject(LanguageStore).activeLang;

@@ -31,14 +31,16 @@ pnpm start      # dev server on http://localhost:4200
   ```
 
 - Pages live in `src/app/features/site/`: the home page at its root and the legal notice in `legal/`. Route paths come from `SITE_PATHS` in `contract/site-paths.ts`; copy lives in `src/i18n/site/<lang>.json`, and every key exists in both languages. See "Adding a page to a feature" in [AGENTS.md](AGENTS.md).
-- UI components come from the [`@joanroucoux/jr-ui`](https://github.com/JoanRoucoux/jr-ui) library (`@joanroucoux/jr-ui/<entry>` imports): the home page only holds copy, routes and layout. Bump it with `pnpm add @joanroucoux/jr-ui@<version>`, then run the full pipeline and compare the screenshots. `provideJrNavigate` in `app-config.ts` routes library links through the Router, the site keeps its own `@font-face` rules (same family names, never the library `fonts.css`), and library CSS is unlayered, so site CSS never restyles a component.
-- Fonts: Bricolage Grotesque (opsz, wght) and Geist (wght) variable woff2 files plus Rubik 700 in `public/fonts/`, from the `@fontsource-variable/bricolage-grotesque` 5.3.0, `@fontsource-variable/geist` 5.3.0 and `@fontsource/rubik` 5.3.0 packages (OFL licences alongside).
+- UI components come from the [`@joanroucoux/jr-ui`](https://github.com/JoanRoucoux/jr-ui) library (`@joanroucoux/jr-ui/<entry>` imports): the home page only holds copy, routes and layout. It ships the technology icons as SVG files, copied to `/tech/` by an `angular.json` assets entry. Bump it with `pnpm add @joanroucoux/jr-ui@<version>`, then run the full pipeline and compare the screenshots. `provideJrNavigate` in `app-config.ts` routes library links through the Router, the site keeps its own `@font-face` rules (same family names, never the library `fonts.css`), and library CSS is unlayered, so site CSS never restyles a component.
+- Fonts: Bricolage Grotesque (opsz, wght) and Geist (wght) variable woff2 files plus Rubik 700 in `public/fonts/` (subsetted to the glyphs the copy needs), from the `@fontsource-variable/bricolage-grotesque` 5.3.0, `@fontsource-variable/geist` 5.3.0 and `@fontsource/rubik` 5.3.0 packages (OFL licences alongside).
 - Icons: square crop of `background.webp` (7680x4320), run once from the folder holding the source image, no script:
 
 ```bash
 pnpm dlx sharp-cli@5.3.0 -i background.webp -o public/favicon-32.png extract 192 4032 1536 1536 -- resize 32 32
 pnpm dlx sharp-cli@5.3.0 -i background.webp -o public/apple-touch-icon.png extract 192 4032 1536 1536 -- resize 180 180 --palette --compressionLevel 9
 ```
+
+`public/favicon-48.png`, `icon-192.png` and `icon-512.png` are palette PNGs scaled from `apple-touch-icon.png` (the 192 and 512 are upscales: regenerate them from the source image with the same crop for crisper icons), and `favicon.ico` embeds the 16, 32 and 48 px versions.
 
 - Images: the Cairn screenshots are converted from the PNG files of the Cairn repository, run once from the folder holding them, no script:
 

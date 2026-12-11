@@ -10,11 +10,8 @@
     },
     "notFound": {
       "title": "Page not found | Joan Roucoux"
-    }
-  },
-  "notFound": {
-    "title": "Page not found",
-    "description": "The requested page does not exist.",
-    "home": "Back to home"
+    },
+    "imageAlt": "Joan Roucoux, freelance senior full stack developer, in white letters over a background of fluid blue and pink shapes",
+    "jobTitle": "Freelance senior full stack developer"
   }
 }

@@ -2,7 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import { provideTranslocoScope } from '@jsverse/transloco';
-import { render, screen } from '@testing-library/angular';
+import { render, screen, waitFor } from '@testing-library/angular';
 
 import { type SiteLang } from '@core/i18n/site-lang';
 
@@ -24,6 +24,14 @@ describe('SiteHomeContact', () => {
 
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('site.home.contact.title');
     expect(screen.getByText('site.home.contact.question')).toBeInTheDocument();
+  });
+
+  it('should expose the title and the actions as a labelled region outside the footer', async () => {
+    await renderContact();
+
+    const region = screen.getByRole('region', { name: 'site.home.contact.title' });
+    expect(region).toContainElement(screen.getByRole('heading', { level: 2 }));
+    expect(region).not.toContainElement(screen.getByRole('contentinfo'));
   });
 
   it('should open the mail client from the email button, in the same tab', async () => {
@@ -51,7 +59,7 @@ describe('SiteHomeContact', () => {
   it('should mount a flat backdrop in the contact stage and keep the footer landmark', async () => {
     const { container } = await renderContact();
 
-    expect(container.querySelector('[data-fluid]')).toHaveAttribute('data-fluid', 'flat');
+    await waitFor(() => expect(container.querySelector('[data-fluid]')).toHaveAttribute('data-fluid', 'flat'));
     expect(container.querySelector('section')).toBeNull();
     expect(container.querySelector('[data-fluid]')?.parentElement).toHaveClass('jr-fluid-stage--contact');
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();

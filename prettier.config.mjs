@@ -2,7 +2,7 @@
 export default {
   printWidth: 120,
   singleQuote: true,
-  plugins: ['@trivago/prettier-plugin-sort-imports', 'prettier-plugin-tailwindcss'],
+  plugins: ['@trivago/prettier-plugin-sort-imports'],
   importOrder: [
     '^@angular/(.*)$',
     '<THIRD_PARTY_MODULES>',

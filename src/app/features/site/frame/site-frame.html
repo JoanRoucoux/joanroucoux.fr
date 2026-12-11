@@ -1,0 +1,19 @@
+<app-site-skip-link />
+<nav
+  fixed
+  jr-nav-pill
+  [label]="'site.frame.navLabel' | transloco"
+  [links]="[{ label: 'site.frame.home' | transloco, href: homeUrl() }]"
+>
+  @if (page(); as switchPage) {
+    <app-lang-switch [lang]="lang()" [page]="switchPage" />
+  }
+</nav>
+<main class="site-frame__main" tabindex="-1" [id]="mainId">
+  <ng-content />
+</main>
+<div class="site-frame__band">
+  <div class="site-frame__footer">
+    <app-site-footer [lang]="lang()" />
+  </div>
+</div>

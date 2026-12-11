@@ -66,9 +66,45 @@ for (const [path, html, lang] of [
   if (!card.test(html)) fail(`${path} has no hidden project card titled "${hiddenCard[lang]}"`);
 }
 
-for (const image of ['social/og-fr.png', 'social/og-en.png']) {
-  if (!existsSync(join(root, image))) fail(`${image} is missing`);
+for (const file of [
+  'social/og-fr.jpg',
+  'social/og-en.jpg',
+  'favicon.ico',
+  'favicon-32.png',
+  'favicon-48.png',
+  'icon-192.png',
+  'icon-512.png',
+  'apple-touch-icon.png',
+  'manifest.webmanifest',
+]) {
+  if (!existsSync(join(root, file))) fail(`${file} is missing`);
 }
+
+const robots = read('robots.txt');
+expectIncludes('robots.txt', robots, 'Sitemap: https://joanroucoux.fr/sitemap.xml');
+
+const sitemap = read('sitemap.xml');
+for (const loc of ['https://joanroucoux.fr/', 'https://joanroucoux.fr/en']) {
+  expectIncludes('sitemap.xml', sitemap, `<loc>${loc}</loc>`);
+  expectIncludes('sitemap.xml', sitemap, `hreflang="x-default" href="https://joanroucoux.fr/"`);
+}
+for (const lang of ['fr', 'en']) expectIncludes('sitemap.xml', sitemap, `hreflang="${lang}"`);
+if (/\/(mentions-legales|en\/legal|404)</.test(sitemap)) fail('sitemap.xml lists a noindex page');
+
+try {
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  for (const icon of manifest.icons ?? []) {
+    if (!existsSync(join(root, icon.src))) fail(`manifest.webmanifest references a missing icon (${icon.src})`);
+  }
+  if (!manifest.name || !manifest.theme_color || !manifest.background_color) {
+    fail('manifest.webmanifest lacks name, theme_color or background_color');
+  }
+} catch {
+  fail('manifest.webmanifest is not valid JSON');
+}
+
+const structuredData = (html) =>
+  [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
 
 for (const [path, html] of [
   ['index.html', home],
@@ -77,6 +113,25 @@ for (const [path, html] of [
   if (html.includes('noindex')) fail(`${path} must be indexable but contains noindex`);
   expectIncludes(path, html, 'rel="canonical"');
   expectIncludes(path, html, 'hreflang="x-default"');
+  expectIncludes(path, html, 'property="og:image:width"');
+  expectIncludes(path, html, 'property="og:image:height"');
+  expectIncludes(path, html, 'property="og:image:alt"');
+  expectIncludes(path, html, 'name="twitter:image:alt"');
+  expectIncludes(path, html, 'name="theme-color"');
+  expectIncludes(path, html, 'rel="manifest"');
+  const blocks = structuredData(html);
+  if (blocks.length !== 1) {
+    fail(`${path} has ${blocks.length} JSON-LD blocks, expected 1`);
+  } else {
+    try {
+      const types = JSON.parse(blocks[0])['@graph'].map((node) => node['@type']);
+      for (const type of ['WebSite', 'ProfilePage', 'Person']) {
+        if (!types.includes(type)) fail(`${path} JSON-LD has no ${type}`);
+      }
+    } catch {
+      fail(`${path} JSON-LD does not parse`);
+    }
+  }
 }
 
 for (const [path, lang] of [
@@ -87,6 +142,7 @@ for (const [path, lang] of [
   const html = read(path);
   expectIncludes(path, html, 'noindex');
   expectIncludes(path, html, `<html lang="${lang}"`);
+  if (structuredData(html).length > 0) fail(`${path} must not carry JSON-LD`);
 }
 
 if (read('404/index.html').includes('rel="canonical"')) fail('404/index.html must not declare a canonical');
@@ -95,6 +151,10 @@ for (const file of htmlFiles(root)) {
   const html = readFileSync(file, 'utf8');
   const name = file.slice(root.length + 1);
   if (html.includes('[[')) fail(`${name} contains an unresolved [[`);
+  const rendered = name !== 'index.csr.html';
+  if (rendered && !html.includes('data-testid="skip-link"')) fail(`${name} has no skip link`);
+  if (rendered && !/<main\b[^>]*\sid="main-content"/.test(html))
+    fail(`${name} has no main landmark with id main-content`);
   const untranslated = html.match(/(>\s*|=")site\.[a-z][\w.]*/);
   if (untranslated) fail(`${name} contains an untranslated key (${untranslated[0].replace(/^(>\s*|=")/, '')})`);
   if (html.includes('https://www.google.com/')) fail(`${name} contains a temporary link`);
@@ -107,7 +167,7 @@ for (const file of htmlFiles(root)) {
   const handler = html.match(/<[^>]*\son[a-z]+\s*=/i);
   if (handler) fail(`${name} has an inline event handler (${handler[0].slice(-40).trim()})`);
   for (const [tag] of html.matchAll(/<script\b[^>]*>/gi)) {
-    if (!/\ssrc=/.test(tag) && !/type="application\/json"/.test(tag)) {
+    if (!/\ssrc=/.test(tag) && !/type="application\/(ld\+)?json"/.test(tag)) {
       fail(`${name} has an executable inline script (${tag})`);
     }
   }

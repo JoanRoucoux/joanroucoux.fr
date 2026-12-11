@@ -100,10 +100,10 @@ describe('LegalPage', () => {
     expect(text).toContain('No cookie');
   });
 
-  it('should render the footer with the language switch', async () => {
+  it('should render the language switch in the navigation', async () => {
     await renderLegal('fr');
 
-    expect(within(screen.getByRole('contentinfo')).getByRole('link', { name: 'English' })).toHaveAttribute(
+    expect(within(screen.getByRole('navigation')).getByRole('link', { name: 'English' })).toHaveAttribute(
       'href',
       '/en/legal',
     );

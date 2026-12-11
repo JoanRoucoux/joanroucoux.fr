@@ -1,0 +1,7 @@
+<app-site-frame dark [lang]="lang()">
+  <div class="not-found">
+    <h1 class="jr-display not-found__title">{{ 'site.notFound.title' | transloco }}</h1>
+    <p class="not-found__text">{{ 'site.notFound.description' | transloco }}</p>
+    <a jr-button [routerLink]="homeLink()">{{ 'site.notFound.home' | transloco }}</a>
+  </div>
+</app-site-frame>

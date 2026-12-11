@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { Injectable, inject, signal } from '@angular/core';
+import { DOCUMENT, isPlatformServer } from '@angular/common';
+import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
 import { TranslocoService } from '@jsverse/transloco';
@@ -8,11 +8,16 @@ import { DEFAULT_LANG, SITE_LANGS, type SiteLang, type SitePageKey } from '@core
 
 import { SITE_PATHS } from '@features/site/contract/site-paths';
 
+import { buildStructuredData } from './structured-data';
+
 export const SITE_ORIGIN = 'https://joanroucoux.fr';
 
 export type PageKey = SitePageKey | 'not-found';
 
 const LOCALES: Record<SiteLang, string> = { fr: 'fr_FR', en: 'en_US' };
+
+const IMAGE_SIZE = { width: 1200, height: 630 };
+const STRUCTURED_DATA_SELECTOR = 'script[type="application/ld+json"]';
 
 const url = (lang: SiteLang, page: SitePageKey): string => `${SITE_ORIGIN}/${SITE_PATHS[page][lang]}`;
 
@@ -22,6 +27,7 @@ export class PageHead {
   #meta = inject(Meta);
   #document = inject(DOCUMENT);
   #translocoService = inject(TranslocoService);
+  #isServer = isPlatformServer(inject(PLATFORM_ID));
 
   readonly title = signal('');
 
@@ -35,8 +41,15 @@ export class PageHead {
     this.#setMeta('property', 'og:site_name', 'Joan Roucoux');
     this.#setMeta('property', 'og:locale', LOCALES[lang]);
     this.#setMeta('name', 'twitter:card', 'summary_large_image');
-    this.#setMeta('property', 'og:image', `${SITE_ORIGIN}/social/og-${lang}.png`);
-    this.#setMeta('name', 'twitter:image', `${SITE_ORIGIN}/social/og-${lang}.png`);
+    const image = `${SITE_ORIGIN}/social/og-${lang}.jpg`;
+    const imageAlt = this.#translocoService.translate('meta.imageAlt', {}, lang);
+
+    this.#setMeta('property', 'og:image', image);
+    this.#setMeta('property', 'og:image:width', String(IMAGE_SIZE.width));
+    this.#setMeta('property', 'og:image:height', String(IMAGE_SIZE.height));
+    this.#setMeta('property', 'og:image:alt', imageAlt);
+    this.#setMeta('name', 'twitter:image', image);
+    this.#setMeta('name', 'twitter:image:alt', imageAlt);
     this.#setMeta('name', 'robots', page === 'home' ? undefined : 'noindex');
 
     if (page === 'not-found') {
@@ -44,6 +57,7 @@ export class PageHead {
       this.#setMeta('property', 'og:description', undefined);
       this.#setMeta('property', 'og:url', undefined);
       this.#setLinks(undefined);
+      this.#setStructuredData(undefined);
       return;
     }
 
@@ -53,6 +67,7 @@ export class PageHead {
     this.#setMeta('property', 'og:description', description);
     this.#setMeta('property', 'og:url', url(lang, page));
     this.#setLinks({ lang, page });
+    this.#setStructuredData(page === 'home' ? { lang, title, image } : undefined);
   }
 
   #titleKey(page: PageKey): string {
@@ -67,6 +82,33 @@ export class PageHead {
     } else {
       this.#meta.updateTag({ [attribute]: key, content }, selector);
     }
+  }
+
+  #setStructuredData(target: { lang: SiteLang; title: string; image: string } | undefined): void {
+    if (!this.#isServer) {
+      return;
+    }
+
+    const head = this.#document.head;
+
+    head.querySelector(STRUCTURED_DATA_SELECTOR)?.remove();
+    if (!target) {
+      return;
+    }
+
+    const data = buildStructuredData({
+      lang: target.lang,
+      origin: SITE_ORIGIN,
+      pageUrl: url(target.lang, 'home'),
+      title: target.title,
+      jobTitle: this.#translocoService.translate('meta.jobTitle', {}, target.lang),
+      image: target.image,
+    });
+    const script = this.#document.createElement('script');
+
+    script.setAttribute('type', 'application/ld+json');
+    script.textContent = JSON.stringify(data).replace(/</g, '\\u003c');
+    head.appendChild(script);
   }
 
   #setLinks(target: { lang: SiteLang; page: SitePageKey } | undefined): void {
