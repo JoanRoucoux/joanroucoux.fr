@@ -26,10 +26,12 @@ describe('SiteHomeExperienceLogo', () => {
     expect(screen.getByRole('img', { name: 'Organisation' })).toHaveClass('jr-logo-tile');
   });
 
-  it('should write the name inside the Orange tile', async () => {
+  it('should draw the name inside the Orange tile as decorative generated text', async () => {
     await renderLogo('orange');
 
-    expect(screen.getByRole('img', { name: 'Organisation' })).toHaveTextContent('orange');
+    const tile = screen.getByRole('img', { name: 'Organisation' });
+    expect(tile).toHaveTextContent('');
+    expect(tile.querySelector('.orange-mark')).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('should hide the decorative school tile from assistive technology', async () => {

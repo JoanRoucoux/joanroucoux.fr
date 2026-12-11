@@ -1,6 +1,8 @@
 <div jr-fluid-stage variant="contact">
   <div
     jr-contact-intro
+    role="region"
+    [attr.aria-label]="'site.home.contact.title' | transloco"
     [text]="'site.home.contact.question' | transloco"
     [title]="'site.home.contact.title' | transloco"
   >
@@ -42,5 +44,5 @@
       >{{ 'site.home.contact.cv' | transloco }}</a
     >
   </div>
-  <app-site-home-footer [lang]="lang()" />
+  <app-site-footer [lang]="lang()" />
 </div>

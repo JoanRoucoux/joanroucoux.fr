@@ -8,6 +8,10 @@
   background: #fff;
 }
 
+.orange-mark::before {
+  content: 'orange';
+}
+
 .orange-mark {
   position: absolute;
   left: 9px;

@@ -146,3 +146,66 @@ test.describe('reduced motion', () => {
     expect(second.equals(first)).toBe(true);
   });
 });
+
+for (const path of ['/mentions-legales', '/en/legal']) {
+  for (const width of [320, 390]) {
+    test(`has no horizontal overflow on ${path} at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+}
+
+test('has no accessibility violation on the not found page', async ({ page }) => {
+  await page.goto('/nope');
+
+  await expect(page.getByRole('heading', { level: 1, name: 'Page introuvable' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Retour à l’accueil' })).toHaveClass(/\bjr-button\b/);
+  await expectNoAccessibilityViolations(page);
+});
+
+for (const path of ['/', '/en', '/mentions-legales', '/en/legal', '/nope']) {
+  test(`offers a skip link first on ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    const skip = page.getByTestId('skip-link');
+
+    await expect(skip).not.toBeInViewport();
+    await page.keyboard.press('Tab');
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeInViewport();
+    await page.keyboard.press('Enter');
+
+    await expect(page.locator('main#main-content')).toBeFocused();
+  });
+}
+
+test.describe('phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('loads the small Cairn screenshots only, without oversized image warnings', async ({ page }) => {
+    const images: string[] = [];
+    const warnings: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().includes('/images/cairn/') && request.url().endsWith('.webp')) images.push(request.url());
+    });
+    page.on('console', (message) => {
+      if (message.text().includes('NG0913')) warnings.push(message.text());
+    });
+
+    await page.goto('/');
+    await page.locator('#cairn').scrollIntoViewIfNeeded();
+    await page.waitForLoadState('networkidle');
+
+    expect(images.length).toBeGreaterThan(0);
+    expect(images.filter((url) => /-(desktop|mobile)\.webp$/.test(url))).toEqual([]);
+    expect(images.some((url) => url.endsWith('-desktop-440.webp'))).toBe(true);
+    expect(warnings).toEqual([]);
+  });
+});

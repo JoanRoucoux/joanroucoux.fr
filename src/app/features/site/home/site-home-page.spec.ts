@@ -2,7 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import { provideTranslocoScope } from '@jsverse/transloco';
-import { type RenderResult, render, screen, within } from '@testing-library/angular';
+import { type RenderResult, render, screen, waitFor, within } from '@testing-library/angular';
 
 import { getTranslocoTestingModule } from '@shared/testing/transloco-testing';
 
@@ -22,13 +22,21 @@ describe('SiteHomePage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Joan Roucoux');
   });
 
-  it('should mount the halo first, flat without WebGL and hidden from assistive technologies', async () => {
+  it('should start with the skip link, then the halo, flat without WebGL and hidden from assistive technologies', async () => {
     const { container } = await renderPage();
 
     const halo = container.querySelector('.jr-fluid-halo');
-    expect(halo).toHaveAttribute('data-fluid', 'flat');
+    await waitFor(() => expect(halo).toHaveAttribute('data-fluid', 'flat'));
     expect(halo).toHaveAttribute('aria-hidden', 'true');
-    expect(container.firstElementChild).toBe(halo);
+    expect(container.firstElementChild).toContainElement(screen.getAllByRole('link')[0]!);
+    expect(container.firstElementChild?.nextElementSibling).toBe(halo);
+  });
+
+  it('should target the main landmark from the skip link', async () => {
+    await renderPage();
+
+    expect(screen.getAllByRole('link')[0]).toHaveTextContent('site.skip');
+    expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
   });
 
   it('should pass the availability to the hero', async () => {
@@ -38,10 +46,10 @@ describe('SiteHomePage', () => {
     expect(screen.getByTestId('stage')).toHaveTextContent(badge.key);
   });
 
-  it('should hold the fact sheet in the slot below the hero, with the computed years', async () => {
-    const { container } = await renderPage();
+  it('should hold the fact sheet in a labelled region below the hero, with the computed years', async () => {
+    await renderPage();
 
-    const slot = container.querySelector('.fiche-slot');
+    const slot = screen.getByRole('region', { name: 'site.home.facts.label' });
     expect(slot).toContainElement(screen.getByTestId('fact-sheet'));
     expect(screen.getByTestId('fact-sheet')).toHaveTextContent('site.home.facts.experienceValue');
   });

@@ -55,3 +55,33 @@ test.describe('without JavaScript', () => {
     });
   }
 });
+
+test('answers 404 on the literal /404 path with the not found page', async ({ request }) => {
+  const response = await request.get('/404');
+
+  expect(response.status()).toBe(404);
+  expect(await response.text()).toContain('noindex');
+});
+
+for (const [path, type] of [
+  ['/robots.txt', 'text/plain'],
+  ['/sitemap.xml', 'xml'],
+  ['/favicon.ico', 'icon'],
+  ['/manifest.webmanifest', 'json'],
+]) {
+  test(`serves ${path}`, async ({ request }) => {
+    const response = await request.get(path);
+
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain(type);
+  });
+}
+
+test('keeps the language switch of the legal notice reachable from the nav', async ({ page }) => {
+  await page.goto('/mentions-legales');
+
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'English' })).toHaveAttribute(
+    'href',
+    '/en/legal',
+  );
+});

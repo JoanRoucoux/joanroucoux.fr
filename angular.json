@@ -26,6 +26,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "*.svg",
+                "input": "node_modules/@joanroucoux/jr-ui/styles/tech",
+                "output": "/tech"
               }
             ],
             "styles": ["@joanroucoux/jr-ui/styles/tokens.css", "@joanroucoux/jr-ui/styles/base.css", "src/styles.css"]
@@ -41,7 +46,7 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
+                  "maximumWarning": "450kB",
                   "maximumError": "800kB"
                 },
                 {

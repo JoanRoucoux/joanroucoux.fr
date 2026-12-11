@@ -26,4 +26,13 @@ describe('i18n parity', () => {
       expect(leaves(file).filter((leaf) => typeof leaf !== 'string' || leaf === '')).toEqual([]);
     }
   });
+
+  it.each([
+    ['global', fr],
+    ['site', siteFr],
+  ])('should keep French punctuation typographic (%s)', (_, french) => {
+    const strings = leaves(french) as string[];
+
+    expect(strings.filter((text) => / [:;!?»]|« |'/.test(text))).toEqual([]);
+  });
 });

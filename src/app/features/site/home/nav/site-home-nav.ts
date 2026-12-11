@@ -7,7 +7,7 @@ import { type SiteLang } from '@core/i18n/site-lang';
 
 import { SITE_PATHS } from '../../contract/site-paths';
 import { LangSwitch } from '../../lang-switch/lang-switch';
-import { HOME_SECTIONS, type HomeSectionId } from '../site-home-sections';
+import { HOME_SECTIONS, type HomeSectionId } from '../../site-sections';
 
 @Component({
   selector: 'app-site-home-nav',

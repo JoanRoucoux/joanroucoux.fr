@@ -7,12 +7,12 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { type SiteLang } from '@core/i18n/site-lang';
 
-import { SiteHomeFooter } from '../footer/site-home-footer';
+import { SiteFooter } from '../../footer/site-footer';
 import { HOME_LINKS } from '../site-home-links';
 
 @Component({
   selector: 'app-site-home-contact',
-  imports: [TranslocoPipe, JrFluidStage, JrContactIntro, JrButton, SiteHomeFooter],
+  imports: [TranslocoPipe, JrFluidStage, JrContactIntro, JrButton, SiteFooter],
   templateUrl: './site-home-contact.html',
   styleUrl: './site-home-contact.css',
 })
