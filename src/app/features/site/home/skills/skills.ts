@@ -6,7 +6,7 @@ export const SKILL_ROWS: readonly { id: SkillRowId; techs: readonly TechId[] }[]
   { id: 'front', techs: ['angular', 'typescript', 'react', 'reactNative', 'redux'] },
   {
     id: 'back',
-    techs: ['java', 'springBoot', 'kafka', 'postgresql', 'nodejs', 'graphql', 'mongodb', 'hexagonal'],
+    techs: ['java', 'springBoot', 'kafka', 'postgresql', 'nodejs', 'graphql', 'openapi', 'mongodb', 'hexagonal'],
   },
   { id: 'design', techs: ['figma', 'designSystem', 'storybook', 'tailwind', 'accessibility'] },
   {
@@ -26,6 +26,6 @@ export const SKILL_ROWS: readonly { id: SkillRowId; techs: readonly TechId[] }[]
       'aws',
     ],
   },
-  { id: 'ai', techs: ['claudeCode', 'skillsMcp', 'copilot', 'mistral'] },
-  { id: 'methods', techs: ['scrum', 'safe', 'codeReview', 'gdpr'] },
+  { id: 'ai', techs: ['claudeCode', 'agents', 'skills', 'mcp', 'copilot', 'mistral'] },
+  { id: 'methods', techs: ['scrum', 'safe', 'codeReview'] },
 ];
