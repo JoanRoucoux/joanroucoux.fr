@@ -39,6 +39,7 @@ describe('PageHead', () => {
     expect(content('meta[property="og:description"]')).toBe('meta.home.description');
     expect(content('meta[property="og:url"]')).toBe('https://joanroucoux.fr/en');
     expect(content('meta[property="og:locale"]')).toBe('en_US');
+    expect(content('meta[property="og:locale:alternate"]')).toBe('fr_FR');
     expect(content('meta[property="og:type"]')).toBe('website');
     expect(content('meta[property="og:site_name"]')).toBe('Joan Roucoux');
     expect(content('meta[property="og:image"]')).toBe('https://joanroucoux.fr/social/og-en.jpg');
@@ -55,6 +56,7 @@ describe('PageHead', () => {
     pageHead.apply('fr', 'home');
 
     expect(content('meta[property="og:locale"]')).toBe('fr_FR');
+    expect(content('meta[property="og:locale:alternate"]')).toBe('en_US');
     expect(href('link[rel="canonical"]')).toBe('https://joanroucoux.fr/');
     expect(content('meta[property="og:image"]')).toBe('https://joanroucoux.fr/social/og-fr.jpg');
   });
