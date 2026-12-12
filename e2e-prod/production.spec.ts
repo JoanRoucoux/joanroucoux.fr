@@ -68,6 +68,7 @@ for (const [path, type] of [
   ['/sitemap.xml', 'xml'],
   ['/favicon.ico', 'icon'],
   ['/manifest.webmanifest', 'json'],
+  ['/.well-known/security.txt', 'text/plain'],
 ]) {
   test(`serves ${path}`, async ({ request }) => {
     const response = await request.get(path);

@@ -44,6 +44,8 @@
       "collected": "When you visit the site, the server records the visitor’s masked IP address, the requested page, the referrer and the user agent.",
       "purpose": "This data is used for audience measurement and for the security of the site.",
       "retention": "It is kept for 90 days at most.",
+      "basis": "This processing relies on the publisher’s legitimate interest in securing the site and measuring its audience.",
+      "rights": "You can request access to this data or its erasure, or object to its processing, by writing to the contact address above. You can also lodge a complaint with the CNIL (cnil.fr), the French data protection authority.",
       "tracking": "No cookie and no tracking script is used."
     }
   },

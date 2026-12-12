@@ -83,6 +83,11 @@ for (const file of [
 const robots = read('robots.txt');
 expectIncludes('robots.txt', robots, 'Sitemap: https://joanroucoux.fr/sitemap.xml');
 
+const securityTxt = read('.well-known/security.txt');
+expectIncludes('.well-known/security.txt', securityTxt, 'Contact: mailto:');
+const expires = Date.parse(securityTxt.match(/^Expires: (.+)$/m)?.[1] ?? '');
+if (!(expires > Date.now() + 180 * 24 * 60 * 60 * 1000)) fail('.well-known/security.txt expires within 180 days');
+
 const sitemap = read('sitemap.xml');
 for (const loc of ['https://joanroucoux.fr/', 'https://joanroucoux.fr/en']) {
   expectIncludes('sitemap.xml', sitemap, `<loc>${loc}</loc>`);

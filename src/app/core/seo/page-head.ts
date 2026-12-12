@@ -40,6 +40,7 @@ export class PageHead {
     this.#setMeta('property', 'og:type', 'website');
     this.#setMeta('property', 'og:site_name', 'Joan Roucoux');
     this.#setMeta('property', 'og:locale', LOCALES[lang]);
+    this.#setMeta('property', 'og:locale:alternate', LOCALES[lang === 'fr' ? 'en' : 'fr']);
     this.#setMeta('name', 'twitter:card', 'summary_large_image');
     const image = `${SITE_ORIGIN}/social/og-${lang}.jpg`;
     const imageAlt = this.#translocoService.translate('meta.imageAlt', {}, lang);

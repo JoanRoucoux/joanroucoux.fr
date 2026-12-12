@@ -44,6 +44,8 @@
       "collected": "Lors de la consultation du site, le serveur enregistre l’adresse IP masquée du visiteur, la page demandée, le référent et l’agent utilisateur.",
       "purpose": "Ces données servent à la mesure d’audience et à la sécurité du site.",
       "retention": "Elles sont conservées 90 jours au plus.",
+      "basis": "Ce traitement repose sur l’intérêt légitime de l’éditeur à assurer la sécurité du site et à en mesurer l’audience.",
+      "rights": "Vous pouvez demander l’accès à ces données ou leur effacement, ou vous opposer à leur traitement, en écrivant à l’adresse de contact ci-dessus. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).",
       "tracking": "Aucun cookie et aucun script de suivi ne sont utilisés."
     }
   },
