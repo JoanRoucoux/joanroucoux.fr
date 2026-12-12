@@ -84,7 +84,7 @@
     },
     "skills": {
       "title": "Compétences",
-      "lede": "Cerclées, les technologies au cœur de mes missions.",
+      "lede": "Cerclées : celles que j’utilise le plus en mission.",
       "rows": {
         "front": "Front",
         "back": "Back",
@@ -96,7 +96,7 @@
     },
     "projects": {
       "title": "Projets",
-      "lede": "Ce que je construis en dehors des missions, du code jusqu’à la mise en production.",
+      "lede": "Ce que je construis en dehors des missions, et que je mets moi-même en production.",
       "more": "Voir plus de projets",
       "code": "Voir le code",
       "cairn": {
@@ -139,7 +139,7 @@
         },
         "shortener": {
           "title": "Raccourcisseur d’URL",
-          "description": "Un service de liens courts pensé pour un trafic élevé : identifiants uniques sans conflit entre instances, cache des liens les plus demandés et répartition de charge."
+          "description": "Un service de liens courts prévu pour un trafic élevé : la charge est répartie entre plusieurs instances, qui génèrent des identifiants sans collision, et les liens les plus demandés restent en cache."
         },
         "subtitles": {
           "title": "Synchroniseur de sous-titres",
@@ -149,7 +149,7 @@
     },
     "experiences": {
       "title": "Expériences",
-      "lede": "Dans la banque depuis 2018, du développement au rôle de tech lead.",
+      "lede": "Quatre ans de développement, puis trois ans comme tech lead à coder encore 70 % du temps. En freelance depuis 2025.",
       "more": "Plus de détails",
       "items": {
         "cdc": {
@@ -183,7 +183,7 @@
           "org": "Société Générale, équipe Cartes",
           "when": "2022 à 2025, Val de Fontenay",
           "points": {
-            "1": "Encadrement de 2 à 3 développeurs : montée en compétences, revues de code, feuilles de route techniques alignées sur les priorités métier.",
+            "1": "Encadrement de 2 à 3 développeurs : montée en compétences, revues de code, feuilles de route techniques calées sur les priorités métier.",
             "2": "Consultation du code PIN, activation de carte en ligne, commande en masse de cartes affaires, changement de visuel de carte.",
             "3": "Migrations de Backbone vers React et de WildFly vers Spring Boot."
           },
@@ -192,7 +192,7 @@
             "2": "Performance : gestion du cache et chargement différé.",
             "3": "Qualité : SonarQube, tests JUnit et Mockito côté back, Jest et React Testing Library côté front.",
             "4": "Accessibilité : standards W3C, audits avec AXE, design system sous Storybook avec les UX/UI.",
-            "5": "Déploiements orchestrés et production surveillée avec des tableaux de bord Kibana."
+            "5": "Pilotage des mises en production, puis suivi dans des tableaux de bord Kibana."
           },
           "facts": {
             "1": {
@@ -215,8 +215,8 @@
           },
           "facts": {
             "1": {
-              "value": "Millions",
-              "label": "de demandes traitées par mois"
+              "value": "100 000+",
+              "label": "demandes traitées par mois"
             }
           }
         },
