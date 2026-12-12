@@ -66,7 +66,7 @@
       },
       "role": "Senior full stack developer, freelance",
       "pitch": "I design and deliver banking applications in Angular and Java Spring Boot. Today at Caisse des Dépôts, after almost seven years at Société Générale.",
-      "write": "Write to me",
+      "write": "Get in touch",
       "cv": "Download my CV"
     },
     "facts": {
@@ -84,7 +84,7 @@
     },
     "skills": {
       "title": "Skills",
-      "lede": "The circled technologies are the core of my work.",
+      "lede": "Circled: the ones I use most on assignments.",
       "rows": {
         "front": "Front",
         "back": "Back",
@@ -96,7 +96,7 @@
     },
     "projects": {
       "title": "Projects",
-      "lede": "What I build outside client work, from code to production.",
+      "lede": "What I build outside client work, and run in production myself.",
       "more": "Show more projects",
       "code": "View the code",
       "cairn": {
@@ -139,7 +139,7 @@
         },
         "shortener": {
           "title": "URL shortener",
-          "description": "A short link service built for high traffic: unique identifiers without conflicts between instances, a cache for the most requested links and load balancing."
+          "description": "A short link service designed for high traffic: the load is spread across several instances, which generate IDs without collisions, and the most requested links stay in cache."
         },
         "subtitles": {
           "title": "Subtitle synchronizer",
@@ -149,7 +149,7 @@
     },
     "experiences": {
       "title": "Experience",
-      "lede": "In banking since 2018, from developer to tech lead.",
+      "lede": "Four years as a developer, then three as a tech lead still coding 70% of the time. Freelance since 2025.",
       "more": "More details",
       "items": {
         "cdc": {
@@ -183,7 +183,7 @@
           "org": "Société Générale, Cards team",
           "when": "2022 to 2025, Val de Fontenay",
           "points": {
-            "1": "Leading 2 to 3 developers: skills growth, code reviews, technical roadmaps aligned with business priorities.",
+            "1": "Leading 2 to 3 developers: mentoring, code reviews, technical roadmaps planned around business priorities.",
             "2": "PIN viewing, online card activation, bulk ordering of business cards, card design change.",
             "3": "Migrations from Backbone to React and from WildFly to Spring Boot."
           },
@@ -192,7 +192,7 @@
             "2": "Performance: cache management and lazy loading.",
             "3": "Quality: SonarQube, JUnit and Mockito tests on the back end, Jest and React Testing Library on the front end.",
             "4": "Accessibility: W3C standards, audits with AXE, design system in Storybook with the UX/UI team.",
-            "5": "Orchestrated deployments and monitored production with Kibana dashboards."
+            "5": "Managing production releases, then monitoring them in Kibana dashboards."
           },
           "facts": {
             "1": {
@@ -215,8 +215,8 @@
           },
           "facts": {
             "1": {
-              "value": "Millions",
-              "label": "of requests handled per month"
+              "value": "100,000+",
+              "label": "requests handled per month"
             }
           }
         },
