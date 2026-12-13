@@ -31,15 +31,11 @@
 
 @page {
   size: A4;
-  margin: 0;
+  margin: var(--s5) 0 0;
 }
 
 @page :first {
-  margin: 0 0 var(--s5);
-}
-
-@page :left {
-  margin: var(--s5) 0 0;
+  margin: 0;
 }
 
 * {
@@ -63,9 +59,15 @@ body {
   print-color-adjust: exact;
 }
 
-main {
+.page2 {
   display: flex;
   flex-direction: column;
+  min-height: 1098px;
+  break-before: page;
+}
+
+.page2 .body {
+  padding-top: 0;
 }
 
 h1,
@@ -209,18 +211,11 @@ dd {
 }
 
 h2.sec {
-  display: inline-block;
   margin: var(--s5) 0 var(--s3);
   font-size: 20px;
   font-weight: 780;
   letter-spacing: -0.01em;
-  color: transparent;
-  background:
-    linear-gradient(var(--accent-from), var(--accent-to)),
-    var(--night) url('fluid-band.jpg') 92% 45% / 520px auto;
-  background-blend-mode: soft-light, normal;
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: var(--text-primary);
 }
 
 .skills {
@@ -274,12 +269,20 @@ h2.sec {
   display: grid;
   grid-template-columns: 38px 1fr;
   gap: 0 var(--s4);
-  margin-bottom: var(--s4);
+  padding: var(--s2) 0;
   break-inside: avoid;
 }
 
-.job:last-child {
-  margin-bottom: 0;
+h2.sec + .job {
+  padding-top: 0;
+}
+
+.job + h2.sec {
+  margin-top: var(--s4);
+}
+
+.cols .job {
+  padding-bottom: 0;
 }
 
 .logo {
@@ -423,6 +426,8 @@ h2.sec {
 
 .pcard h3 {
   display: flex;
+  flex-wrap: wrap;
+  white-space: nowrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--s2);
@@ -430,6 +435,10 @@ h2.sec {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: -0.02em;
+}
+
+.pcard:not(.wide) h3 small {
+  flex-basis: 100%;
 }
 
 .pcard h3 small {

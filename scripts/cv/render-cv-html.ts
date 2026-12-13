@@ -5,6 +5,8 @@ export type CvAssets = { baseHref: string };
 const escapeHtml = (text: string): string =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+const PAGE_ONE_EXPERIENCES = 2;
+
 const SEPARATOR = '<span class="sep">, </span>';
 
 const ICONS = {
@@ -84,7 +86,15 @@ export const renderCvHtml = (cv: Cv, assets: CvAssets): string => {
     .join('')}</dl>`;
 
   const experiences = `<h2 class="sec">${escapeHtml(titles.experiences)}</h2>
-${cv.experiences.map((entry) => entryHtml(entry, cv, assets)).join('\n')}`;
+${cv.experiences
+  .slice(0, PAGE_ONE_EXPERIENCES)
+  .map((entry) => entryHtml(entry, cv, assets))
+  .join('\n')}`;
+
+  const lateExperiences = cv.experiences
+    .slice(PAGE_ONE_EXPERIENCES)
+    .map((entry) => entryHtml(entry, cv, assets))
+    .join('\n');
 
   const projects = `<h2 class="sec">${escapeHtml(titles.projects)}</h2>
 <div class="proj">${cv.projects.map((project) => projectHtml(project, assets)).join('')}</div>`;
@@ -102,7 +112,7 @@ ${cv.experiences.map((entry) => entryHtml(entry, cv, assets)).join('\n')}`;
 
   const articles = `<div><h2 class="sec">${escapeHtml(titles.articles)}</h2><p class="line">${escapeHtml(cv.articles)}</p></div>`;
 
-  const footer = `<footer class="foot">${cv.footer.map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</footer>`;
+  const footer = `<footer class="foot">${cv.footer.map((item) => `<span>${escapeHtml(item)}</span>`).join(SEPARATOR)}</footer>`;
 
   return `<!DOCTYPE html>
 <html lang="${cv.lang}">
@@ -120,10 +130,15 @@ ${facts}
 <div class="body">
 ${skills}
 ${experiences}
+</div>
+<div class="page2">
+<div class="body">
+${lateExperiences}
 ${projects}
 <div class="cols">${certifications}${education}${languages}${articles}</div>
 </div>
 ${footer}
+</div>
 </main>
 </body>
 </html>
