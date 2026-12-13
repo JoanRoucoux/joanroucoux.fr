@@ -80,7 +80,7 @@
       "location": "Location",
       "locationValue": "Paris, open to remote work",
       "stack": "Main stack",
-      "stackValue": "Angular, Java, Spring Boot, Kafka"
+      "stackValue": "Angular, React, Spring Boot"
     },
     "skills": {
       "title": "Skills",
@@ -225,8 +225,7 @@
           "org": "Orange, Bagnolet",
           "when": "February to July 2018",
           "points": {
-            "1": "Web application for network design engineers working on site: scoping, technical specifications, workshops.",
-            "2": "Before that, a six-month internship in the United States (Xtreme Action Park, Fort Lauderdale) on an interactive kiosk project."
+            "1": "Web application for network design engineers working on site: scoping, technical specifications, workshops."
           }
         },
         "cesi": {
