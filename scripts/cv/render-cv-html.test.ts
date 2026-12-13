@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
 import { buildCv } from './build-cv';
@@ -41,7 +43,14 @@ describe('renderCvHtml', () => {
     };
     const html = renderCvHtml(cv, ASSETS);
     assert.match(html, /Angular<\/span><span class="sep">, <\/span><span class="chip[^"]*">(<img[^>]*>)?TypeScript/);
-    assert.doesNotMatch(html, /\.sep[^}]*display:\s*none/);
+  });
+
+  it('hides the separator off-screen, never with display or visibility', () => {
+    const css = readFileSync(join(import.meta.dirname, 'cv.css'), 'utf8');
+    const rule = css.match(/\.sep\s*\{([^}]*)\}/)?.[1] ?? '';
+    assert.match(rule, /position:\s*absolute/);
+    assert.match(rule, /left:\s*-\d+px/);
+    assert.doesNotMatch(rule, /display\s*:\s*none|visibility\s*:\s*hidden/);
   });
 
   it('escapes text and keeps no-break spaces and curly apostrophes', () => {
