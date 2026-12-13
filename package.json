@@ -10,6 +10,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:coverage": "ng test --coverage",
+    "test:cv": "tsx --test scripts/cv/*.test.ts",
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
     "lint": "ng lint",
@@ -72,6 +73,7 @@
     "lint-staged": "17.6.2",
     "postcss": "8.5.33",
     "prettier": "3.10.1",
+    "tsx": "4.23.15",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
     "vitest": "5.1.1"
