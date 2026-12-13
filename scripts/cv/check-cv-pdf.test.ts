@@ -51,6 +51,36 @@ describe('checkCvText', () => {
     assert.match(messages[0] ?? '', /U\+FFFD/);
   });
 
+  it('reports a glued pair even when the same pair is separated in another list', () => {
+    const pair = [
+      { label: 'Angular', core: true },
+      { label: 'TypeScript', core: false },
+    ];
+    const [first] = cv.experiences;
+    assert.ok(first);
+    const small = {
+      ...cv,
+      skills: [{ label: 'Front', techs: pair }],
+      experiences: [{ ...first, title: 'Glued job', techs: pair }],
+      projects: [],
+      education: { ...cv.education, techs: [] },
+    };
+    const text = `${header} ${sections.join(' ')} Angular, TypeScript Angular TypeScript`;
+    const messages = checkCvText({ pages: 2, text }, small);
+    assert.equal(messages.length, 1);
+    assert.match(messages[0] ?? '', /Glued job/);
+    assert.match(messages[0] ?? '', /AngularTypeScript/);
+    assert.deepEqual(
+      checkCvText({ pages: 2, text: `${header} ${sections.join(' ')} Angular, TypeScript Angular, TypeScript` }, small),
+      [],
+    );
+  });
+
+  it('reports null and private use characters', () => {
+    assert.match(checkCvText({ pages: 2, text: `${valid()} \u0000` }, cv).join('\n'), /U\+0000/);
+    assert.match(checkCvText({ pages: 2, text: `${valid()} \uE000` }, cv).join('\n'), /private use/);
+  });
+
   it('reports sections out of order', () => {
     const swapped = [...sections];
     [swapped[1], swapped[2]] = [swapped[2] as string, swapped[1] as string];

@@ -29,11 +29,11 @@ export const extractPdfText = async (pdf: Buffer): Promise<ExtractedPdf> => {
 
 const compact = (text: string): string => text.replace(/\s+/g, '');
 
-const badgeLists = (cv: Cv): CvBadge[][] => [
-  ...cv.skills.map((row) => row.techs),
-  ...cv.experiences.map((entry) => entry.techs),
-  cv.education.techs,
-  ...cv.projects.map((project) => project.techs),
+const badgeLists = (cv: Cv): { name: string; labels: CvBadge[] }[] => [
+  ...cv.skills.map((row) => ({ name: row.label, labels: row.techs })),
+  ...cv.experiences.map((entry) => ({ name: entry.title, labels: entry.techs })),
+  ...cv.projects.map((project) => ({ name: project.title, labels: project.techs })),
+  { name: cv.education.title, labels: cv.education.techs },
 ];
 
 export const checkCvText = (extracted: ExtractedPdf, cv: Cv): string[] => {
@@ -77,18 +77,29 @@ export const checkCvText = (extracted: ExtractedPdf, cv: Cv): string[] => {
     }
   }
 
-  for (const labels of badgeLists(cv)) {
-    for (let index = 0; index + 1 < labels.length; index++) {
-      const first = compact(labels[index]?.label ?? '');
-      const second = compact(labels[index + 1]?.label ?? '');
-      if (!squeezed.includes(`${first},${second}`)) {
-        messages.push(`labels are not separated by a comma: ${first}${second}`);
-      }
+  let listCursor = 0;
+  for (const { name, labels } of badgeLists(cv)) {
+    const names = labels.map((badge) => compact(badge.label));
+    const found = squeezed.indexOf(names.join(','), listCursor);
+    if (found >= 0) {
+      listCursor = found + names.join(',').length;
+    } else {
+      const pairs = names.slice(1).map((second, index) => `${names[index]}${second}`);
+      const glued = pairs.find((pair) => squeezed.includes(pair)) ?? names.join(',');
+      messages.push(`labels of "${name}" are not separated by commas: ${glued}`);
     }
   }
 
-  if (text.includes('�')) {
+  if (text.includes('\uFFFD')) {
     messages.push('the text contains the replacement character U+FFFD');
+  }
+
+  if (text.includes('\u0000')) {
+    messages.push('the text contains the null character U+0000');
+  }
+
+  if (/\p{Co}/u.test(text)) {
+    messages.push('the text contains a private use character');
   }
 
   return messages;
