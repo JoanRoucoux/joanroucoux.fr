@@ -10,15 +10,17 @@ Package manager: **pnpm** (version pinned in the `packageManager` field of packa
 
 ## Commands
 
-| Command                    | Purpose                                                    |
-| -------------------------- | ---------------------------------------------------------- |
-| `pnpm install`             | Install deps                                               |
-| `pnpm start`               | Dev server                                                 |
-| `pnpm run test:coverage`   | Unit tests with coverage                                   |
-| `pnpm run e2e`             | Playwright end-to-end tests                                |
-| `pnpm run lint`            | ESLint (includes Sheriff module-boundary rules)            |
-| `pnpm run format:check`    | Prettier check                                             |
-| `pnpm run check:prerender` | Checks the prerendered HTML in `dist/` (run after `build`) |
+| Command                    | Purpose                                                     |
+| -------------------------- | ----------------------------------------------------------- |
+| `pnpm install`             | Install deps                                                |
+| `pnpm start`               | Dev server                                                  |
+| `pnpm run test:coverage`   | Unit tests with coverage                                    |
+| `pnpm run e2e`             | Playwright end-to-end tests                                 |
+| `pnpm run lint`            | ESLint (includes Sheriff module-boundary rules)             |
+| `pnpm run format:check`    | Prettier check                                              |
+| `pnpm run check:prerender` | Checks the prerendered HTML in `dist/` (run after `build`)  |
+| `pnpm run cv`              | Regenerates both CV PDFs in `public/cv/` from the site data |
+| `pnpm run test:cv`         | Tests of the CV scripts (`scripts/cv/*.test.ts`)            |
 
 Before considering a change done, run the same pipeline as CI: `format:check`, `lint`, `test:coverage`, `build`, `check:prerender`, `e2e`.
 
@@ -151,3 +153,8 @@ Before considering a change done, run the same pipeline as CI: `format:check`, `
 - `public/images/cairn/*-<width>.webp` are responsive variants of the three Cairn screens (desktop 440 and 880 wide, mobile 234 wide, never upscaled; the unsuffixed files are the 1440 and 390 originals). `site-home-projects.ts` passes them as `srcset`, `sizes`, `width` and `height` to the Showcase, so a phone fetches the 440 or 880 file.
 - The tech icons are files, not data URIs (jr-ui 0.2.0): `angular.json` copies `node_modules/@joanroucoux/jr-ui/styles/tech/*.svg` to `/tech/`, the library default base, so `provideJrTechIconBase` is not called. They are unhashed and revalidated (nginx `no-cache` default). The CSP `img-src` is `'self'` only: nothing needs `data:` anymore.
 - The footer band of `frame/site-frame` cancels the 128 px top margin of `jr-footer-bar` with a negative margin on a `display: grid` wrapper (no margin collapse): if the library changes that margin, the gap above the bar reappears or the bar overlaps the content.
+- The CV reads the site data (`src/app/features/site/home/**`, `src/i18n/site/*`, `src/i18n/cv/*`): after a content change, run `pnpm run cv` and commit both PDFs (`public/cv/joan-roucoux.pdf`, `joan-roucoux-en.pdf`). The command fails, writing nothing, when the extracted PDF text is wrong or a language exceeds two pages. Each home page links its own language's PDF (`HOME_LINKS.cv`), checked by `check-prerender.mjs`.
+- The CV page break is fixed: `PAGE_ONE_EXPERIENCES` in `scripts/cv/render-cv-html.ts` puts the first two experiences on page 1 so the footer band closes page 2. A copy change that moves the break needs a visual check of both PDFs and possibly a new value.
+- The print stylesheet `scripts/cv/cv.css` ports the shapes of `jr-fact-sheet`, `jr-tech-badge`, `jr-project-card` and the logo tiles against jr-ui tokens: a jr-ui bump that changes those components or tokens needs a visual check of the CV.
+- CV badge separators are in-flow transparent ", " spans inside each chip (`.sep`): off-screen or clipped text does not reach the PDF text layer, which is what the check catches.
+- Recapturing the fluid band (`scripts/cv/assets/fluid-band.jpg`) is manual: run `scripts/cv/capture-fluid.ts` with `tsx` while `pnpm start` is running (`SITE_URL` overrides `http://localhost:4200/`).

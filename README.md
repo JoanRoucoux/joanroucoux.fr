@@ -21,6 +21,7 @@ pnpm start      # dev server on http://localhost:4200
 | `pnpm run lint`            | Lint (ESLint, includes Sheriff module boundaries)     |
 | `pnpm run format`          | Format the whole project (Prettier)                   |
 | `pnpm run check:prerender` | Check the prerendered HTML in `dist/` (after `build`) |
+| `pnpm run cv`              | Regenerate the two CV PDFs in `public/cv/`            |
 
 ## Next steps
 

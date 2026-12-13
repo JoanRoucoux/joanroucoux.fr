@@ -47,6 +47,8 @@ const sections = {
 };
 const hiddenCard = { fr: 'Raccourcisseur d’URL', en: 'URL shortener' };
 
+const cvLinks = { fr: '/cv/joan-roucoux.pdf', en: '/cv/joan-roucoux-en.pdf' };
+
 for (const [path, html, lang] of [
   ['index.html', home, 'fr'],
   ['en/index.html', english, 'en'],
@@ -59,6 +61,9 @@ for (const [path, html, lang] of [
     if (/\bclass="[^"]*\bjr-fluid-text--on\b[^"]*"/.test(attributes))
       fail(`${path} has an h2 drawn as live (${attributes.trim()})`);
   }
+  const other = lang === 'fr' ? 'en' : 'fr';
+  if (!html.includes(`href="${cvLinks[lang]}"`)) fail(`${path} does not link its CV ${cvLinks[lang]}`);
+  if (html.includes(`href="${cvLinks[other]}"`)) fail(`${path} links the CV of the other language ${cvLinks[other]}`);
   for (const id of sections[lang]) {
     if (!new RegExp(`\\sid="${id}"`).test(html)) fail(`${path} has no element with id "${id}"`);
   }
@@ -67,6 +72,8 @@ for (const [path, html, lang] of [
 }
 
 for (const file of [
+  'cv/joan-roucoux.pdf',
+  'cv/joan-roucoux-en.pdf',
   'social/og-fr.jpg',
   'social/og-en.jpg',
   'favicon.ico',
