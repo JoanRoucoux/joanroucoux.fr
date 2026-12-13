@@ -42,14 +42,18 @@ describe('renderCvHtml', () => {
       ],
     };
     const html = renderCvHtml(cv, ASSETS);
-    assert.match(html, /Angular<\/span><span class="sep">, <\/span><span class="chip[^"]*">(<img[^>]*>)?TypeScript/);
+    assert.match(
+      html,
+      /Angular<span class="sep">, <\/span><\/span><span class="chip[^"]*">(<img[^>]*>)?TypeScript<\/span>/,
+    );
   });
 
-  it('hides the separator off-screen, never with display or visibility', () => {
+  it('keeps the separator in flow and invisible, never with display or visibility', () => {
     const css = readFileSync(join(import.meta.dirname, 'cv.css'), 'utf8');
     const rule = css.match(/\.sep\s*\{([^}]*)\}/)?.[1] ?? '';
-    assert.match(rule, /position:\s*absolute/);
-    assert.match(rule, /left:\s*-\d+px/);
+    assert.match(rule, /width:\s*0\b/);
+    assert.match(rule, /color:\s*transparent/);
+    assert.doesNotMatch(rule, /position:\s*absolute/);
     assert.doesNotMatch(rule, /display\s*:\s*none|visibility\s*:\s*hidden/);
   });
 

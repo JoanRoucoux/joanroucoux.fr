@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { buildCv } from './build-cv';
+import { checkCvText, extractPdfText } from './check-cv-pdf';
 import type { CvLang } from './cv-model';
 import { renderCvHtml } from './render-cv-html';
 
@@ -56,9 +57,22 @@ const generate = async (): Promise<void> => {
   try {
     await stageAssets(directory);
     const now = new Date();
+    const pdfs = new Map<CvLang, Buffer>();
+    const failures: string[] = [];
     for (const lang of ['fr', 'en'] as const) {
-      const html = renderCvHtml(buildCv(lang, now), { baseHref: pathToFileURL(directory).href + '/' });
+      const cv = buildCv(lang, now);
+      const html = renderCvHtml(cv, { baseHref: pathToFileURL(directory).href + '/' });
       const pdf = await printCvPdf(html, directory);
+      const messages = checkCvText(await extractPdfText(pdf), cv);
+      failures.push(...messages.map((message) => `${lang}: ${message}`));
+      pdfs.set(lang, pdf);
+    }
+    if (failures.length > 0) {
+      process.stderr.write(`${failures.join('\n')}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    for (const [lang, pdf] of pdfs) {
       await writeFile(OUTPUTS[lang], pdf);
       process.stdout.write(`${OUTPUTS[lang]} (${pdf.length} bytes)\n`);
     }

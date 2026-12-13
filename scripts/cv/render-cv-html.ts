@@ -22,13 +22,13 @@ const ICONS = {
 
 const bare = (url: string): string => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
-const chip = (badge: CvBadge, assets: CvAssets): string => {
+const chip = (badge: CvBadge, assets: CvAssets, separated: boolean): string => {
   const image = badge.icon ? `<img src="${escapeHtml(assets.baseHref)}tech/${escapeHtml(badge.icon)}.svg" alt="">` : '';
-  return `<span class="chip${badge.core ? ' core' : ''}">${image}${escapeHtml(badge.label)}</span>`;
+  return `<span class="chip${badge.core ? ' core' : ''}">${image}${escapeHtml(badge.label)}${separated ? SEPARATOR : ''}</span>`;
 };
 
 const chips = (badges: CvBadge[], assets: CvAssets): string =>
-  badges.map((badge) => chip(badge, assets)).join(SEPARATOR);
+  badges.map((badge, index) => chip(badge, assets, index < badges.length - 1)).join('');
 
 const logo = (entry: CvEntry, assets: CvAssets): string => {
   const inner = {
@@ -112,7 +112,9 @@ ${cv.experiences
 
   const articles = `<div><h2 class="sec">${escapeHtml(titles.articles)}</h2><p class="line">${escapeHtml(cv.articles)}</p></div>`;
 
-  const footer = `<footer class="foot">${cv.footer.map((item) => `<span>${escapeHtml(item)}</span>`).join(SEPARATOR)}</footer>`;
+  const footer = `<footer class="foot">${cv.footer
+    .map((item, index) => `<span>${escapeHtml(item)}${index < cv.footer.length - 1 ? SEPARATOR : ''}</span>`)
+    .join('')}</footer>`;
 
   return `<!DOCTYPE html>
 <html lang="${cv.lang}">
