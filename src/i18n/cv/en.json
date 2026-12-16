@@ -1,0 +1,9 @@
+{
+  "titles": {
+    "education": "Education",
+    "languages": "Languages",
+    "stack": "Stack"
+  },
+  "languages": "French, native. English, C2 level (TOEIC 945 out of 990).",
+  "articles": "Four tutorials on Dev.to (2024 and 2025): React, Node.js, Qwik, GitHub Actions."
+}

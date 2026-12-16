@@ -39,6 +39,9 @@ jobs:
       - name: Unit tests
         run: pnpm run test:coverage
 
+      - name: CV script tests
+        run: pnpm run test:cv
+
       - name: Build
         run: pnpm run build
 

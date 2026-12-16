@@ -46,6 +46,6 @@ export const EXPERIENCES: readonly Experience[] = [
     facts: 1,
     techs: ['react', 'reactNative', 'redux', 'java', 'nodejs', 'jest'],
   },
-  { id: 'orange', logo: 'orange', points: 2, details: 0, facts: 0, techs: ['angular', 'nodejs', 'php'] },
+  { id: 'orange', logo: 'orange', points: 1, details: 0, facts: 0, techs: ['angular', 'nodejs', 'php'] },
   { id: 'cesi', logo: 'cap', points: 0, details: 0, facts: 0, techs: [] },
 ];

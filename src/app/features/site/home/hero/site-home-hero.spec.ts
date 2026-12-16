@@ -53,8 +53,17 @@ describe('SiteHomeHero', () => {
     await renderHero();
 
     const link = screen.getByRole('link', { name: 'site.home.hero.cv site.home.newTab' });
-    expect(link).toHaveAttribute('href', HOME_LINKS.cv);
+    expect(link).toHaveAttribute('href', HOME_LINKS.cv.fr);
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener');
+  });
+
+  it('should open the English CV on the English page', async () => {
+    await renderHero({ lang: 'en' });
+
+    expect(screen.getByRole('link', { name: 'site.home.hero.cv site.home.newTab' })).toHaveAttribute(
+      'href',
+      '/cv/joan-roucoux-en.pdf',
+    );
   });
 });

@@ -1,3 +1,5 @@
+import { type SiteLang } from '@core/i18n/site-lang';
+
 import { SITE_PROFILE } from '../contract/site-profile';
 
 export const HOME_LINKS = {
@@ -5,7 +7,7 @@ export const HOME_LINKS = {
   linkedin: SITE_PROFILE.linkedin,
   github: SITE_PROFILE.github,
   devto: SITE_PROFILE.devto,
-  cv: '/cv/joan-roucoux.pdf',
+  cv: { fr: '/cv/joan-roucoux.pdf', en: '/cv/joan-roucoux-en.pdf' },
   cairn: {
     back: 'https://github.com/JoanRoucoux/cairn',
     front: 'https://github.com/JoanRoucoux/cairn-web',
@@ -32,7 +34,7 @@ export const HOME_LINKS = {
   linkedin: string;
   github: string;
   devto: string;
-  cv: string;
+  cv: Record<SiteLang, string>;
   cairn: { back: string; front: string; storybook: string };
   projects: Record<'starters' | 'infra' | 'shortener' | 'subtitles', string>;
   articles: Record<'subtitles' | 'shortener' | 'readme' | 'marvel', string>;

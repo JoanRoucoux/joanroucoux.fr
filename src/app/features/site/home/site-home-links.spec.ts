@@ -8,7 +8,7 @@ describe('HOME_LINKS', () => {
     const { email, cv, ...external } = HOME_LINKS;
 
     expect(email).toBe('joan.roucoux@gmail.com');
-    expect(cv).toBe('/cv/joan-roucoux.pdf');
+    expect(cv).toEqual({ fr: '/cv/joan-roucoux.pdf', en: '/cv/joan-roucoux-en.pdf' });
     expect(targets(external).filter((target) => !target.startsWith('https://'))).toEqual([]);
   });
 });
