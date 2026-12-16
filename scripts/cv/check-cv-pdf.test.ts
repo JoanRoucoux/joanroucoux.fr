@@ -9,6 +9,7 @@ const NOW = new Date(2026, 11, 13);
 describe('checkCvText', () => {
   const cv = buildCv('fr', NOW);
   const { titles, contact } = cv;
+  const factValues = cv.facts.map((fact) => fact.value).join(' ');
   const sections = [
     titles.skills,
     titles.experiences,
@@ -23,7 +24,7 @@ describe('checkCvText', () => {
     ...cv.experiences.flatMap((entry) => entry.techs),
     ...cv.projects.flatMap((project) => project.techs),
   ];
-  const header = `${cv.name} ${contact.email} ${contact.phone} ${contact.linkedin} ${titles.stack}`;
+  const header = `${cv.name} ${contact.email} ${contact.phone} ${contact.linkedin} ${factValues} ${titles.stack}`;
   const valid = (order: string[] = sections): string =>
     `${header} ${order.join(' ')} ${labels.map((badge) => badge.label).join(', ')}`;
 
@@ -86,6 +87,13 @@ describe('checkCvText', () => {
     [swapped[1], swapped[2]] = [swapped[2] as string, swapped[1] as string];
     const messages = checkCvText({ pages: 2, text: valid(swapped) }, cv);
     assert.ok(messages.some((message) => message.includes(titles.projects) || message.includes(titles.experiences)));
+  });
+
+  it('reports facts placed after the sections, naming the fact', () => {
+    const text = `${cv.name} ${contact.email} ${contact.phone} ${contact.linkedin} ${titles.stack} ${sections.join(' ')} ${factValues} ${labels.map((badge) => badge.label).join(', ')}`;
+    const messages = checkCvText({ pages: 2, text }, cv);
+    const first = cv.facts[0]?.value ?? '';
+    assert.ok(messages.some((message) => message.includes(first) && message.includes('out of order')));
   });
 
   it('reports a missing section and a missing contact', () => {

@@ -22,7 +22,7 @@ Package manager: **pnpm** (version pinned in the `packageManager` field of packa
 | `pnpm run cv`              | Regenerates both CV PDFs in `public/cv/` from the site data |
 | `pnpm run test:cv`         | Tests of the CV scripts (`scripts/cv/*.test.ts`)            |
 
-Before considering a change done, run the same pipeline as CI: `format:check`, `lint`, `test:coverage`, `build`, `check:prerender`, `e2e`.
+Before considering a change done, run the same pipeline as CI: `format:check`, `lint`, `test:coverage`, `test:cv`, `build`, `check:prerender`, `e2e`.
 
 ## Architecture
 
@@ -119,6 +119,7 @@ Before considering a change done, run the same pipeline as CI: `format:check`, `
 ## Gotchas
 
 - TypeScript stays on 6.x (Dependabot ignores `>=7`): TypeScript 7 breaks `typescript-eslint` (via `ts-api-utils`). Do not bump until typescript-eslint supports TS 7.
+- In `scripts/cv/cv.css`, a positioned element (`position: relative/absolute/fixed`, `transform`, `z-index` on a positioned box) is painted after normal flow, so its text moves later in the PDF reading order: keep content in normal flow, the check fails on misordered facts and sections.
 - `pnpm-workspace.yaml` sets `saveExact: true`: `pnpm add` records exact versions, keep it that way.
 - `pnpm-workspace.yaml` `allowBuilds` is required for native postinstall scripts (esbuild, lmdb, ...): do not remove it.
 - GitHub Actions in `.github/workflows/ci.yml` and `deploy.yml` are pinned by commit SHA (Dependabot keeps them updated): when adding one, pin it the same way.

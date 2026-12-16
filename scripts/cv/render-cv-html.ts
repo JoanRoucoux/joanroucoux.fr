@@ -20,7 +20,7 @@ const ICONS = {
   cap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>',
 };
 
-const bare = (url: string): string => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const webLink = (text: string): string => `<a href="https://${escapeHtml(text)}">${escapeHtml(text)}</a>`;
 
 const chip = (badge: CvBadge, assets: CvAssets, separated: boolean): string => {
   const image = badge.icon ? `<img src="${escapeHtml(assets.baseHref)}tech/${escapeHtml(badge.icon)}.svg" alt="">` : '';
@@ -56,16 +56,19 @@ const entryHtml = (entry: CvEntry, cv: Cv, assets: CvAssets): string => {
 };
 
 const projectHtml = (project: CvProject, assets: CvAssets): string =>
-  `<article class="pcard${project.wide ? ' wide' : ''}"><h3>${escapeHtml(project.title)} <small>${escapeHtml(bare(project.link))}</small></h3><p>${escapeHtml(project.description)}</p><div class="stack">${chips(project.techs, assets)}</div></article>`;
+  `<article class="pcard${project.wide ? ' wide' : ''}"><h3>${escapeHtml(project.title)} <small>${webLink(project.link)}</small></h3><p>${escapeHtml(project.description)}</p><div class="stack">${chips(project.techs, assets)}</div></article>`;
 
 export const renderCvHtml = (cv: Cv, assets: CvAssets): string => {
   const base = escapeHtml(assets.baseHref);
   const { titles } = cv;
   const contact = [
-    ['email', cv.contact.email],
-    ['phone', cv.contact.phone],
-    ['linkedin', cv.contact.linkedin],
-    ['site', cv.contact.site],
+    ['email', `<a href="mailto:${escapeHtml(cv.contact.email)}">${escapeHtml(cv.contact.email)}</a>`],
+    [
+      'phone',
+      `<a href="tel:${escapeHtml(cv.contact.phone.replace(/[^\d+]/g, ''))}">${escapeHtml(cv.contact.phone)}</a>`,
+    ],
+    ['linkedin', webLink(cv.contact.linkedin)],
+    ['site', webLink(cv.contact.site)],
   ] as const;
 
   const header = `<header class="head">
@@ -73,7 +76,7 @@ export const renderCvHtml = (cv: Cv, assets: CvAssets): string => {
 <p class="role">${escapeHtml(cv.role)}</p>
 <p class="hpitch">${escapeHtml(cv.pitch)}</p>
 <p class="badge ${cv.badge.tone}"><span class="dot"></span>${escapeHtml(cv.badge.text)}</p>
-<ul class="contact">${contact.map(([icon, value]) => `<li>${ICONS[icon]}${escapeHtml(value)}</li>`).join('')}</ul>
+<ul class="contact">${contact.map(([icon, value]) => `<li>${ICONS[icon]}${value}</li>`).join('')}</ul>
 </header>`;
 
   const facts = `<dl class="facts">${cv.facts
@@ -113,7 +116,7 @@ ${cv.experiences
   const articles = `<div><h2 class="sec">${escapeHtml(titles.articles)}</h2><p class="line">${escapeHtml(cv.articles)}</p></div>`;
 
   const footer = `<footer class="foot">${cv.footer
-    .map((item, index) => `<span>${escapeHtml(item)}${index < cv.footer.length - 1 ? SEPARATOR : ''}</span>`)
+    .map((item, index) => `<span>${webLink(item)}${index < cv.footer.length - 1 ? SEPARATOR : ''}</span>`)
     .join('')}</footer>`;
 
   return `<!DOCTYPE html>

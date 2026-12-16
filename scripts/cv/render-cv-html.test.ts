@@ -73,6 +73,26 @@ describe('renderCvHtml', () => {
     assert.ok(!chip[0].includes('<img'));
   });
 
+  it('links the email, the phone and the web contacts', () => {
+    const html = renderCvHtml(en, ASSETS);
+    const { contact } = en;
+    assert.ok(html.includes(`<a href="mailto:${contact.email}">${contact.email}</a>`));
+    assert.ok(html.includes(`<a href="tel:+33688796406">${contact.phone}</a>`));
+    assert.ok(html.includes(`<a href="https://${contact.linkedin}">${contact.linkedin}</a>`));
+    assert.ok(html.includes(`<a href="https://${contact.site}">${contact.site}</a>`));
+  });
+
+  it('links the project links', () => {
+    const link = en.projects[0]?.link ?? '';
+    assert.ok(link.length > 0);
+    assert.ok(renderCvHtml(en, ASSETS).includes(`<small><a href="https://${link}">${link}</a></small>`));
+  });
+
+  it('links the footer URLs', () => {
+    const item = en.footer[1] ?? '';
+    assert.ok(renderCvHtml(en, ASSETS).includes(`<a href="https://${item}">${item}</a>`));
+  });
+
   it('sets the language and the title', () => {
     const html = renderCvHtml(en, ASSETS);
     assert.match(html, /<html lang="en">/);

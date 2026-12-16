@@ -11,7 +11,6 @@ export const extractPdfText = async (pdf: Buffer): Promise<ExtractedPdf> => {
     data: new Uint8Array(pdf),
     useSystemFonts: false,
     disableFontFace: true,
-    isEvalSupported: false,
   });
   const document = await task.promise;
   try {
@@ -35,6 +34,31 @@ const badgeLists = (cv: Cv): { name: string; labels: CvBadge[] }[] => [
   ...cv.projects.map((project) => ({ name: project.title, labels: project.techs })),
   { name: cv.education.title, labels: cv.education.techs },
 ];
+
+const checkHeaderOrder = (squeezed: string, cv: Cv): string[] => {
+  const messages: string[] = [];
+  let headerCursor = 0;
+  for (const value of [cv.contact.email, cv.contact.phone, cv.contact.linkedin]) {
+    const found = squeezed.indexOf(compact(value), headerCursor);
+    if (found >= 0) {
+      headerCursor = found + compact(value).length;
+    }
+  }
+  const firstTitle = squeezed.indexOf(compact(cv.titles.skills), headerCursor);
+  const factsLimit = firstTitle >= 0 ? firstTitle : squeezed.length;
+  for (const fact of cv.facts) {
+    const value = compact(fact.value);
+    const found = squeezed.indexOf(value, headerCursor);
+    if (found >= 0 && found + value.length <= factsLimit) {
+      headerCursor = found + value.length;
+    } else if (squeezed.includes(value)) {
+      messages.push(`the fact "${fact.value}" is out of order, it must follow the contacts and precede the sections`);
+    } else {
+      messages.push(`the fact "${fact.value}" is missing from the text`);
+    }
+  }
+  return messages;
+};
 
 export const checkCvText = (extracted: ExtractedPdf, cv: Cv): string[] => {
   const messages: string[] = [];
@@ -76,6 +100,8 @@ export const checkCvText = (extracted: ExtractedPdf, cv: Cv): string[] => {
       messages.push(`"${value}" is missing from the text`);
     }
   }
+
+  messages.push(...checkHeaderOrder(squeezed, cv));
 
   let listCursor = 0;
   for (const { name, labels } of badgeLists(cv)) {

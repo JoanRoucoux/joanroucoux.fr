@@ -53,6 +53,22 @@ describe('buildCv', () => {
     assert.ok(strings(en).every((text) => text.length > 0));
   });
 
+  it('builds the available state in both languages', () => {
+    const state = { state: 'available' } as const;
+    const frAvailable = buildCv('fr', NOW, state);
+    const enAvailable = buildCv('en', NOW, state);
+    assert.equal(frAvailable.badge.text, 'Disponible pour une mission');
+    assert.equal(frAvailable.badge.tone, 'green');
+    assert.equal(frAvailable.facts[0]?.term, 'Dernière mission');
+    assert.equal(enAvailable.badge.text, 'Available for new assignments');
+    assert.equal(enAvailable.badge.tone, 'green');
+    assert.equal(enAvailable.facts[0]?.term, 'Last assignment');
+  });
+
+  it('strips the scheme from every link', () => {
+    assert.ok(fr.projects.every((project) => !/^https?:/.test(project.link)));
+  });
+
   it('formats the availability date and leaves no placeholder', () => {
     const from = buildCv('fr', NOW, { state: 'from', date: '2027-03-01' }).badge.text;
     const mission = buildCv('fr', NOW, { state: 'mission', until: '2027-03-01' }).badge.text;
