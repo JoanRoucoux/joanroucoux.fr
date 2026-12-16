@@ -200,7 +200,7 @@ test.describe('phone', () => {
     });
 
     await page.goto('/');
-    await page.locator('#cairn').scrollIntoViewIfNeeded();
+    await page.getByTestId('projects-content').scrollIntoViewIfNeeded();
     await page.waitForLoadState('networkidle');
 
     expect(images.length).toBeGreaterThan(0);
