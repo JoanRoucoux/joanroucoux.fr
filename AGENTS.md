@@ -129,6 +129,7 @@ Before considering a change done, run the same pipeline as CI: `format:check`, `
 - The HEALTHCHECK targets `127.0.0.1`, not `localhost`: nginx listens on IPv4 only and `localhost` resolves to `::1` in the alpine image. The `docker` job of `ci.yml` waits for the container to be healthy.
 - The required status check `ci` is the gate job at the end of `ci.yml`, not a build job: a new CI job must be added to its `needs`, or its failure will not block a merge. It runs `if: always()`, never `!cancelled()`: a skipped required check counts as passing and a cancelled run must turn the gate red.
 - Dependabot never bumps the Node major in the Dockerfile: it follows `.nvmrc` and the CI `node-version`, changed together by hand.
+- Node images from 25 on ship without corepack, so the Dockerfile installs it with npm before `corepack enable`; pnpm itself still comes from the `packageManager` field.
 - The app initializer in `transloco-provider.ts` waits for the default language to load: without it the first paint shows missing-translation warnings.
 - jsdom 30 ships `HTMLDialogElement` without `showModal` and `close`, and implements neither the Esc handling of `<dialog>` nor the `cancel` event it fires: specs dispatch it by hand and the e2e suite covers the real behavior.
 - `LanguageStore` keeps the `lang` attribute on `<html>` in sync so assistive technologies announce the right language: `App` injects it so that a page which never reads it (the legal notice) still gets the right `lang`, in the prerendered HTML too.
