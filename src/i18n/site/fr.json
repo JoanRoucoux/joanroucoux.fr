@@ -188,7 +188,7 @@
             "3": "Migrations de Backbone vers React et de WildFly vers Spring Boot."
           },
           "details": {
-            "1": "Sécurité : chiffrement asymétrique et symétrique des données sensibles (CipherTrust), conformité RGPD.",
+            "1": "Sécurité : chiffrement asymétrique et symétrique des données sensibles (CipherTrust).",
             "2": "Performance : gestion du cache et chargement différé.",
             "3": "Qualité : SonarQube, tests JUnit et Mockito côté back, Jest et React Testing Library côté front.",
             "4": "Accessibilité : standards W3C, audits avec AXE, design system sous Storybook avec les UX/UI.",
@@ -297,9 +297,8 @@
     "tech": {
       "hexagonal": "Architecture hexagonale",
       "accessibility": "Accessibilité",
-      "skillsMcp": "Skills et serveurs MCP",
-      "codeReview": "Revue de code",
-      "gdpr": "RGPD"
+      "agents": "Agents et sous-agents",
+      "codeReview": "Revue de code"
     }
   }
 }
