@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 import { JrButton } from '@joanroucoux/jr-ui/button';
 import { JrContactIntro } from '@joanroucoux/jr-ui/contact-intro';
@@ -20,4 +20,5 @@ export class SiteHomeContact {
   readonly lang = input.required<SiteLang>();
 
   protected readonly links = HOME_LINKS;
+  protected readonly cv = computed(() => HOME_LINKS.cv[this.lang()]);
 }

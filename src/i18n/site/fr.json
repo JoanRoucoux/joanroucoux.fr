@@ -80,7 +80,7 @@
       "location": "Lieu",
       "locationValue": "Paris, télétravail possible",
       "stack": "Stack principale",
-      "stackValue": "Angular, Java, Spring Boot, Kafka"
+      "stackValue": "Angular, React, Spring Boot"
     },
     "skills": {
       "title": "Compétences",
@@ -225,8 +225,7 @@
           "org": "Orange, Bagnolet",
           "when": "Février à juillet 2018",
           "points": {
-            "1": "Application web pour les chargés d’études en déplacement : cadrage, spécifications techniques, ateliers.",
-            "2": "Auparavant, six mois de stage aux États-Unis (Xtreme Action Park, Fort Lauderdale) sur un projet de bornes interactives."
+            "1": "Application web pour les chargés d’études en déplacement : cadrage, spécifications techniques, ateliers."
           }
         },
         "cesi": {

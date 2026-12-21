@@ -23,10 +23,10 @@ export class SiteHomeHero {
   readonly availability = input.required<Availability>();
 
   protected readonly name = 'Joan Roucoux';
-  protected readonly cv = HOME_LINKS.cv;
   protected readonly contactHref = computed(
     () => `/${SITE_PATHS.home[this.lang()]}#${HOME_SECTIONS.contact[this.lang()]}`,
   );
+  protected readonly cv = computed(() => HOME_LINKS.cv[this.lang()]);
   protected readonly badge = computed(() => availabilityBadge(this.availability(), this.lang()));
   protected readonly status = computed(() => (this.badge().tone === 'green' ? 'available' : 'away'));
 }

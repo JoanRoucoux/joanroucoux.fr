@@ -46,7 +46,7 @@ describe('SiteHomeContact', () => {
     ['linkedin', HOME_LINKS.linkedin],
     ['github', HOME_LINKS.github],
     ['devto', HOME_LINKS.devto],
-    ['cv', HOME_LINKS.cv],
+    ['cv', HOME_LINKS.cv.fr],
   ])('should open %s in a new tab', async (key, href) => {
     await renderContact();
 
@@ -54,6 +54,12 @@ describe('SiteHomeContact', () => {
     expect(link).toHaveAttribute('href', href);
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener');
+  });
+
+  it('should open the English CV on the English page', async () => {
+    await renderContact('en');
+
+    expect(screen.getByRole('link', { name: /contact.cv.*newTab/ })).toHaveAttribute('href', '/cv/joan-roucoux-en.pdf');
   });
 
   it('should mount a flat backdrop in the contact stage and keep the footer landmark', async () => {

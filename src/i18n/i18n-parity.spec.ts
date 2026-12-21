@@ -1,3 +1,5 @@
+import cvEn from './cv/en.json';
+import cvFr from './cv/fr.json';
 import en from './en.json';
 import fr from './fr.json';
 import siteEn from './site/en.json';
@@ -17,12 +19,13 @@ describe('i18n parity', () => {
   it.each([
     ['global', fr, en],
     ['site', siteFr, siteEn],
+    ['cv', cvFr, cvEn],
   ])('should have the same keys in French and English (%s)', (_, french, english) => {
     expect(paths(english).sort()).toEqual(paths(french).sort());
   });
 
   it('should hold only non-empty strings, never an array', () => {
-    for (const file of [fr, en, siteFr, siteEn]) {
+    for (const file of [fr, en, siteFr, siteEn, cvFr, cvEn]) {
       expect(leaves(file).filter((leaf) => typeof leaf !== 'string' || leaf === '')).toEqual([]);
     }
   });
@@ -30,6 +33,7 @@ describe('i18n parity', () => {
   it.each([
     ['global', fr],
     ['site', siteFr],
+    ['cv', cvFr],
   ])('should keep French punctuation typographic (%s)', (_, french) => {
     const strings = leaves(french) as string[];
 
